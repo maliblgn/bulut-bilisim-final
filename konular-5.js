@@ -58,6 +58,7 @@ window.KONULAR.push({
 <dt>IDaaS</dt><dd>Kimlik yönetiminin kendisini hizmet olarak kiralamak.</dd>
 </dl>
 <p class="ornek">Bir siteye "Google ile giriş yap" deyip takvimine izin verdiğinde site Google parolanı görmez. OAuth'un yaptığı iş budur. SAML ise okulun kimliğiyle bütün okul sistemlerine bir kez girip dolaşmandır.</p>
+<div data-sema="kimlik"></div>
 <h4>SAML adım adım</h4>
 <ol>
 <li>Bir kaynağa girmek istersin.</li>
@@ -114,6 +115,7 @@ window.KONULAR.push({
 <p class="ornek">Arabanla başka ülkeye girince o ülkenin trafik kurallarına uyarsın. Verin de durduğu ülkenin yasalarına tabidir.</p>` },
 { id: "5.1.10", ad: "Güvenlik katmanları", html: `
 <p>Güvenlik soğan gibidir, kat kat. Hangi önlemin hangi katta olduğunu bilmen yeterli.</p>
+<div data-sema="katmanlar"></div>
 <dl>
 <dt>Fiziksel güvenlik</dt><dd>Binayı korur: 7/24 güvenli erişim, hareket sensörü, <b>biyometrik giriş</b>, video kamera.</dd>
 <dt>Ağ güvenliği</dt><dd>Trafiği korur: DDoS esnekliği, güvenlik duvarı ve paket filtreleri, ağ izolasyonu, otomatik yapılandırma, <b>ağı sürekli gözleme ve izleme</b>, olay tespiti.</dd>
@@ -133,6 +135,7 @@ window.KONULAR.push({
 <dt>Botnet</dt><dd>Uzaktan yönetilen zombi bilgisayarlar ordusu.</dd>
 </dl>
 <p class="ornek">Bir pizzacıyı aynı anda bin kişi arayıp sahte sipariş verirse gerçek müşteri hattı düşüremez. DoS budur.</p>
+<div data-sema="dos"></div>
 <p>Ders notunda adı geçen DoS araçları: <mark>Agobot, Mstream, Trinoo</mark>.</p>
 <p>HTTP ve XML tabanlı DDoS bulutta daha yıkıcıdır, çünkü bulut bu ikisine çok bağımlıdır ama onları koruyan güçlü bir mekanizma yoktur.</p>` },
 { id: "5.2.1b", ad: "Saldırılar: veriyi hedef alanlar", html: `
@@ -146,12 +149,7 @@ window.KONULAR.push({
 <p class="sinav">2022'de seçeneklerde bir saldırı, iki tespit yöntemi ve bir şifreleme türü vardı. Saldırıları savunmalardan ayırabilmen isteniyor.</p>` },
 { id: "5.2.1c", ad: "Saldırılar: sanal makineye yapılanlar", html: `
 <p>İsimleri benziyor, o yüzden apartman üzerinden gidelim. Daire = VM, yönetici = hypervisor (VMM).</p>
-<svg class="sema" viewBox="0 0 640 250" role="img" aria-label="VM kaçışı bir sanal makineden aşağıdaki hipervizöre, VM atlama ise yandaki sanal makineye doğru yapılır.">
-<g fill="none" stroke="currentColor" stroke-width="2"><rect x="20" y="20" width="180" height="90"/><rect x="230" y="20" width="180" height="90"/><rect x="440" y="20" width="180" height="90"/><rect x="20" y="140" width="600" height="44"/><rect x="20" y="196" width="600" height="38"/></g>
-<g fill="currentColor" font-size="17" text-anchor="middle"><text x="110" y="52">Kötü niyetli VM</text><text x="320" y="52">Kurban VM</text><text x="530" y="52">Başka VM</text><text x="420" y="168">Hipervizör (VMM)</text><text x="320" y="221">Fiziksel donanım</text></g>
-<g class="ok" stroke-width="4" fill="none"><path d="M110 88 V152 M101 143 L110 154 L119 143"/><path d="M160 85 H262 M252 76 L264 85 L252 94"/></g>
-<g class="oky" font-size="16" font-weight="700"><text x="126" y="132">VM kaçışı</text><text x="272" y="91">VM atlama</text></g>
-</svg>
+<div data-sema="vm"></div>
 <dl>
 <dt>VM kaçışı</dt><dd>Kötü niyetli kullanıcı ya da VM, <mark>hipervizörün (VMM) kontrolünden kurtulur</mark>. Kiracı yöneticinin odasını ele geçirdi.</dd>
 <dt>VM atlama</dt><dd>Bir VM, <b>başka bir VM'in açığını</b> kullanıp ona girer. Kiracı yan daireye girdi.</dd>
@@ -202,7 +200,8 @@ window.KONULAR.push({
 <dt>Vekil yeniden şifreleme</dt><dd>Senin için şifrelenmiş veriyi, <b>başka birinin</b> kendi anahtarıyla açabileceği biçime çevirmek.</dd>
 <dt>Özellik tabanlı şifreleme</dt><dd>Veriyi yalnızca <b>nitelikleri uyan</b> kişi açar. Örneğin "doktor" ve "kardiyoloji" niteliği olanlar.</dd>
 </dl>
-<p class="ornek">Homomorfik şifreleme: Kuyumcuya kilitli cam kutuda altın verirsin. Eldivenli deliklerden altını işler ama kutuyu açıp alamaz.</p>` },
+<p class="ornek">Homomorfik şifreleme: Kuyumcuya kilitli cam kutuda altın verirsin. Eldivenli deliklerden altını işler ama kutuyu açıp alamaz.</p>
+<div data-sema="homomorfik"></div>` },
 { id: "5.2.2d", ad: "Savunma: sanal makine, ağ, botnet", html: `
 <dl>
 <dt>Kötücül kod enjeksiyonuna karşı</dt><dd>İmajın <b>hash değerini</b> sakla. Yeni örneğin hash'i uymuyorsa biri kurcalamıştır. FAT tablosuyla önceki örnekler de kontrol edilir.</dd>

@@ -2,22 +2,47 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bulut Bilişim final çalışması</title>
-<link rel="stylesheet" href="stil.css">
+<meta name="description" content="5, 6 ve 7. bölümün sade konu anlatımı ve 82 soru: 22'si geçmiş finallerden, 60'ı onlara benzetilerek hazırlandı.">
+<meta name="theme-color" content="#b81f62">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:url" content="https://maliblgn.github.io/bulut-bilisim-final/">
+<meta property="og:title" content="Bulut Bilişim final çalışması">
+<meta property="og:description" content="Sade konu anlatımı ve 82 soru. Sorunun konusu hemen yanında.">
+<meta property="og:image" content="https://maliblgn.github.io/bulut-bilisim-final/paylasim.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kurşun kalemle doldurulmuş pembe bir optik form">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="ikon.svg" type="image/svg+xml">
+<script>
+// Runs before first paint so a dark-mode visitor never sees a white flash.
+(function () {
+  var t = null;
+  try { t = localStorage.getItem("bulut-final-tema"); } catch (e) {}
+  if (t !== "acik" && t !== "koyu") t = matchMedia("(prefers-color-scheme: dark)").matches ? "koyu" : "acik";
+  document.documentElement.dataset.tema = t;
+})();
+</script>
+<link rel="stylesheet" href="yazi/yazi.css">
+<link rel="stylesheet" href="stil.css?v=2">
 </head>
 <body>
 <a class="atla" href="#icerik">İçeriğe geç</a>
 <header class="ust">
   <a class="marka" href="#/">Bulut Bilişim</a>
   <nav aria-label="Ana menü" id="menu"></nav>
+  <button class="tema" id="tema" type="button"></button>
 </header>
 <main id="icerik" tabindex="-1"></main>
 <noscript>Bu sayfanın çalışması için tarayıcıda JavaScript açık olmalı.</noscript>
-<script src="konular-5.js"></script>
-<script src="konular-6.js"></script>
-<script src="konular-7.js"></script>
-<script src="sorular.js"></script>
-<script src="uygulama.js"></script>
+<script src="konular-5.js?v=2"></script>
+<script src="konular-6.js?v=2"></script>
+<script src="konular-7.js?v=2"></script>
+<script src="sorular.js?v=2"></script>
+<script src="semalar.js?v=2"></script>
+<script src="uygulama.js?v=2"></script>
 </body>
 </html>

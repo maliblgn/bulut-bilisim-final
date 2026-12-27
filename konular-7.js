@@ -111,6 +111,7 @@ window.KONULAR.push({
 <dt>Fon açığı</dt><dd>Yatırımın <mark>karşılanamayan kısmı</mark>.</dd>
 <dt>Fon fazlası</dt><dd>İhtiyaçtan artan kısım.</dd>
 </dl>
+<div data-sema="fon"></div>
 <h4>Finansal değerlendirme yöntemleri</h4>
 <div class="tablo"><table><thead><tr><th>Paranın zaman değerini dikkate alan</th><th>Dikkate almayan</th></tr></thead><tbody><tr><td>Net bugünkü değer<br>Kârlılık endeksi<br>İç kârlılık oranı</td><td>Basit kârlılık oranı<br>Geri ödeme süresi</td></tr></tbody></table></div>
 <p class="ornek">Paranın zaman değeri: Bugünkü 100 lira, beş yıl sonraki 100 liradan değerlidir. Basit yöntemler bu farkı görmezden gelir.</p>` },
@@ -122,6 +123,7 @@ window.KONULAR.push({
 { id: "7.4b", ad: "5 süreç ve 10 bilgi alanı", html: `
 <h4>Süreç grupları, sırasıyla</h4>
 <ol><li>Başlatma (kapsam belirleme)</li><li>Planlama</li><li>Yürütme (uygulama)</li><li>İzleme ve denetleme (kontrol)</li><li>Kapatma</li></ol>
+<div data-sema="surec"></div>
 <p>Bu beşi birlikte <b>proje yönetimi yaşam döngüsüdür</b>.</p>
 <h4>Bilgi alanları</h4>
 <ul class="iki"><li>Bütünleştirme</li><li>Kapsam</li><li>Zaman</li><li>Maliyet</li><li>Kalite</li><li>İnsan kaynakları</li><li>İletişim</li><li>Risk</li><li>Tedarik</li><li>Paydaşlar</li></ul>

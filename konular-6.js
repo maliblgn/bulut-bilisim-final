@@ -58,6 +58,7 @@ window.KONULAR.push({
 <dt>Hibrit bulut</dt><dd>Genel ve özelin birlikte kullanılması. Daha karmaşık.</dd>
 </dl>
 <p class="ornek">Genel bulut otobüs, özel bulut kendi araban, topluluk bulutu aynı okula giden velilerin ortak servisi, hibrit ise bazen araba bazen otobüs.</p>
+<div data-sema="modeller"></div>
 <p>Modelin kendisi bir güvenlik seviyesi garanti etmez. Seviyeyi poliçe, kontroller ve yönetim belirler.</p>
 <p class="sinav">"Artık veri merkezine ihtiyaç duymuyor" diyorsa cevap <b>genel bulut</b>. Özel ve hibrit bulutta bir veri merkezi hâlâ gerekebilir.</p>` },
 { id: "6.2c", ad: "Hizmet modelleri: SaaS, PaaS, IaaS", html: `
@@ -66,6 +67,7 @@ window.KONULAR.push({
 <tr><td>PaaS (platform)</td><td>Uygulama geliştirip yayınlayacağın hazır ortam.</td><td>Bir bölümü sağlayıcıda, bir bölümü müşteride</td></tr>
 <tr><td>IaaS (altyapı)</td><td>Sunucu, ağ, depolama. Gerisi sende.</td><td>Temel ekipman dışında müşteride</td></tr>
 </tbody></table></div>
+<div data-sema="yigin"></div>
 <p class="ornek">SaaS lokantada yemek, PaaS malzemesi ve ocağı hazır kiralık mutfak, IaaS ise boş dükkân. Aşağı indikçe özgürlüğün de işin de artar.</p>
 <h4>Azure'dan örnekler</h4>
 <ul>
@@ -102,6 +104,7 @@ window.KONULAR.push({
 { id: "6.3a", ad: "Mobil bulut nedir, nasıl çalışır?", html: `
 <p>Tanım: <mark>Bulut servislerinin ve uygulamalarının mobil cihazlar üzerinde çalışması.</mark> Üç şeyin birleşimi: <b>bulut teknolojisi + mobil bilgisayar + kablosuz ağ</b>.</p>
 <h4>İsteğin yolculuğu</h4>
+<div data-sema="mobil"></div>
 <ol>
 <li>Telefonun <b>baz istasyonuna</b> (ya da erişim noktası, uydu) bağlanır.</li>
 <li>İsteğin ve kimlik, konum gibi bilgilerin operatörün merkezi işlemcilerine gider.</li>

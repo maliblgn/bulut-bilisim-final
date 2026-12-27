@@ -31,6 +31,7 @@
   }
 
   const ana = document.getElementById("icerik");
+  const ikon = window.ikon, semalariKur = window.semalariKur;
   const $ = (s, k) => (k || document).querySelector(s);
   const anahtar = (set, i) => set.id + ":" + i;
   const durum = (set, i) => {
@@ -46,45 +47,77 @@
     return o;
   }
   function siradaki() {
-    for (const s of SETLER) for (let i = 0; i < s.sorular.length; i++) if (!durum(s, i)) return `#/coz/${s.id}/${i + 1}`;
+    for (const set of SETLER) for (let i = 0; i < set.sorular.length; i++) if (!durum(set, i)) return { set, i };
     return null;
   }
+
+  // One zigzag pencil stroke; .yeni draws it, otherwise it is shown already filled.
+  const KALEM = '<svg class="kalem" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M2 9L15 2 3 14 21 4 4 19 22 9 8 22 23 14 14 23"/></svg>';
+  const yuvarlak = (n, secili, sira) => secili
+    ? `<span class="y dolu${sira === undefined ? "" : " yeni"}"${sira ? ` style="--s:${sira}"` : ""}>${KALEM}</span>`
+    : `<span class="y">${HARF[n]}</span>`;
+  const isaret = s => s ? `<span class="im ${s}">${ikon(s === "d" ? "tik" : "carpi")}</span>` : "";
+  function satir(set, i, secenek) {
+    const { canli, sirada } = secenek || {};
+    const s = durum(set, i), c = cevaplar[anahtar(set, i)];
+    const ad = `Soru ${i + 1}, ${s === "d" ? "doğru" : s === "x" ? "yanlış" : "boş"}`;
+    return `<li><a class="satir" href="#/coz/${set.id}/${i + 1}" aria-label="${ad}"><span class="n">${i + 1}</span>${set.sorular[i].o.map((_, k) => yuvarlak(k, c === k, canli ? i : undefined)).join("")}${isaret(s)}${sirada ? '<span class="sira">Sıradaki</span>' : ""}</a></li>`;
+  }
+  function yanlislariSil(set) {
+    let ilk = -1;
+    set.sorular.forEach((_, i) => { if (durum(set, i) === "x") { delete cevaplar[anahtar(set, i)]; if (ilk < 0) ilk = i; } });
+    kaydet();
+    location.hash = `#/coz/${set.id}/${ilk + 1}`;
+  }
+  const yanlisDugmeleri = () => ana.querySelectorAll("[data-yanlis]").forEach(b =>
+    b.addEventListener("click", () => yanlislariSil(SETLER.find(s => s.id === b.dataset.yanlis))));
 
   function menu(etkin) {
     const m = [
       ...["5", "6", "7"].map(n => [`#/konu/${n}`, `${n}. bölüm`, "konu" + n]),
-      ["#/konu/ek", "Diğer", "konuek"],
+      ["#/konu/ek", "Ek konular", "konuek"],
       ["#/coz/cikmis/1", "Soru çöz", "coz"]
     ];
     $("#menu").innerHTML = m.map(([h, ad, k]) => `<a href="${h}"${k === etkin ? ' aria-current="page"' : ""}>${ad}</a>`).join("");
+    const m0 = $("#menu"), a0 = $("[aria-current]", m0);
+    if (a0) m0.scrollLeft = a0.offsetLeft - m0.offsetLeft - (m0.clientWidth - a0.offsetWidth) / 2;
   }
 
+  let formSet = null;
   function anaSayfa() {
     menu("");
     document.title = "Bulut Bilişim final çalışması";
     const top = SETLER.map(ozet).reduce((a, b) => ({ d: a.d + b.d, x: a.x + b.x }), { d: 0, x: 0 });
     const cozulen = top.d + top.x;
     const git = siradaki();
-    ana.innerHTML = `<div class="ana">
-      <section class="acilis">
-        <h1>Formu doldur, finale hazır ol</h1>
-        <div>
-          <p>Aşağıda ${TOPLAM} soru var: 22'si geçmiş finallerden, 60'ı onlara benzetilerek hazırlandı. Her sorunun konu anlatımı aynı ekranda durur.</p>
-          ${git ? `<a class="dugme" href="${git}">${cozulen ? "Kaldığın yerden devam et" : "İlk sorudan başla"}</a>` : `<p><b>Formun tamamı dolu.</b> Yanlışlarını sütunların altından tekrar çözebilirsin.</p>`}
+    const kesit = git ? git.set : SETLER[0];
+    const bas = Math.max(0, Math.min((git ? git.i : 0) - 2, kesit.sorular.length - 6));
+    formSet = formSet || kesit.id;
+    ana.innerHTML = `
+      <section class="bant acilis"><div class="ic">
+        <div class="acilis-soz">
+          <h1>Formu doldur, finale hazır ol</h1>
+          <p>${TOPLAM} soru: 22'si geçmiş finallerden, 60'ı onlara benzetilerek hazırlandı. Her sorunun konu anlatımı aynı ekranda durur.</p>
+          ${git ? `<a class="dugme" href="#/coz/${git.set.id}/${git.i + 1}">${cozulen ? "Kaldığın yerden devam et" : "Çıkmış sorulardan başla"}${ikon("sag")}</a>`
+                : `<p><b>Formun tamamı dolu.</b> Yanlışlarını aşağıdaki formdan tekrar çözebilirsin.</p>`}
         </div>
-      </section>
-      <section class="optik" aria-label="Cevap formu">${SETLER.map(sutun).join("")}</section>
-      <div class="alt-bilgi">
-        <p>${cozulen ? `${TOPLAM} sorudan ${cozulen} tanesi çözüldü: ${top.d} doğru, ${top.x} yanlış.` : "Cevapların bu tarayıcıda saklanır."}</p>
-        ${cozulen ? `<button class="metin-dugme" id="sil" type="button">Bütün cevapları sil</button>` : ""}
-      </div>
-    </div>`;
-    ana.querySelectorAll("[data-yanlis]").forEach(b => b.addEventListener("click", () => {
-      const set = SETLER.find(s => s.id === b.dataset.yanlis);
-      let ilk = -1;
-      set.sorular.forEach((_, i) => { if (durum(set, i) === "x") { delete cevaplar[anahtar(set, i)]; if (ilk < 0) ilk = i; } });
-      kaydet();
-      location.hash = `#/coz/${set.id}/${ilk + 1}`;
+        <div class="kesit"><h2>${kesit.ad}</h2><ol>${kesit.sorular.slice(bas, bas + 6).map((_, n) => satir(kesit, bas + n, { canli: true, sirada: git && bas + n === git.i })).join("")}</ol></div>
+      </div></section>
+      <section class="ic yollar"><h2>Önce oku, sonra çöz</h2><ul>${KONULAR.filter(k => k.no !== "ek").map(k => {
+        const set = SETLER.find(s => s.id === k.no), o = ozet(set), n = o.d + o.x;
+        return `<li class="bolum-yolu"><span class="no" aria-hidden="true">${k.no}</span><div><h3><span class="okunan">${k.no}. bölüm: </span>${k.ad}</h3><p>${k.giris}</p><p class="olcu">${k.parcalar.length} konu, ${set.sorular.length} soru${n ? `. ${n} tanesini çözdün, ${o.d} doğru.` : ""}</p></div><div class="git"><a class="dugme ikincil" href="#/konu/${k.no}">Oku<span class="okunan">, ${k.no}. bölüm</span></a><a class="dugme" href="#/coz/${k.no}/1">Çöz<span class="okunan">, ${k.no}. bölüm</span></a></div></li>`;
+      }).join("")}</ul></section>
+      <section class="ic tam">
+        <div class="tam-ust"><h2>Cevap formun</h2><p>${cozulen ? `${TOPLAM} sorudan ${cozulen} tanesi çözüldü: ${top.d} doğru, ${top.x} yanlış.` : "Çözdükçe dolar. Cevapların bu tarayıcıda saklanır."}</p></div>
+        <div class="secici form-sec" role="group" aria-label="Formda gösterilen set">${SETLER.map(s => `<button type="button" data-set="${s.id}" aria-pressed="${s.id === formSet}">${s.id === "cikmis" ? "Çıkmış" : s.id + ". bölüm"}</button>`).join("")}</div>
+        <div class="optik">${SETLER.map(sutun).join("")}</div>
+        ${cozulen ? `<div class="alt-bilgi"><p>Cevapların bu tarayıcıda saklanır.</p><button class="metin-dugme" id="sil" type="button">Bütün cevapları sil</button></div>` : ""}
+      </section>`;
+    yanlisDugmeleri();
+    ana.querySelectorAll("[data-set]").forEach(b => b.addEventListener("click", () => {
+      formSet = b.dataset.set;
+      ana.querySelectorAll("[data-set]").forEach(x => x.setAttribute("aria-pressed", x === b));
+      ana.querySelectorAll(".sutun").forEach(x => x.classList.toggle("etkin", x.dataset.sutun === formSet));
     }));
     const sil = $("#sil");
     if (sil) sil.addEventListener("click", () => {
@@ -94,12 +127,28 @@
   }
   function sutun(set) {
     const o = ozet(set);
-    const satirlar = set.sorular.map((q, i) => {
-      const s = durum(set, i), c = cevaplar[anahtar(set, i)];
-      const ad = `Soru ${i + 1}, ${s === "d" ? "doğru" : s === "x" ? "yanlış" : "boş"}`;
-      return `<li><a class="satir" href="#/coz/${set.id}/${i + 1}" aria-label="${ad}"><span class="n">${i + 1}</span>${q.o.map((_, k) => `<span class="y${c === k ? " dolu" : ""}">${HARF[k]}</span>`).join("")}${s ? `<span class="im ${s}">${s === "d" ? "✓" : "✗"}</span>` : ""}</a></li>`;
-    }).join("");
-    return `<div class="sutun"><h2>${set.ad}</h2><p class="sayac">${o.d + o.x} / ${set.sorular.length} çözüldü</p><ol>${satirlar}</ol>${o.x ? `<button class="metin-dugme" type="button" data-yanlis="${set.id}">${o.x} yanlışı tekrar çöz</button>` : ""}</div>`;
+    return `<div class="sutun${set.id === formSet ? " etkin" : ""}" data-sutun="${set.id}"><h3>${set.ad}</h3><p class="sayac">${o.d + o.x} / ${set.sorular.length} çözüldü</p><ol>${set.sorular.map((_, i) => satir(set, i)).join("")}</ol>${o.x ? `<button class="metin-dugme" type="button" data-yanlis="${set.id}">${o.x} yanlışı tekrar çöz</button>` : ""}</div>`;
+  }
+
+  function sonucSayfasi(setId) {
+    const set = SETLER.find(s => s.id === setId) || SETLER[0], n = SETLER.indexOf(set);
+    const o = ozet(set), adet = set.sorular.length, bos = adet - o.d - o.x;
+    const ilkBos = set.sorular.findIndex((_, i) => !durum(set, i));
+    const sonraki = SETLER[n + 1];
+    const eksik = new Map();
+    set.sorular.forEach((q, i) => { if (durum(set, i) === "x") eksik.set(q.konu, (eksik.get(q.konu) || 0) + 1); });
+    menu("coz");
+    document.title = `${set.ad}, sonuç | Bulut Bilişim`;
+    const yorum = bos ? `${bos} soru boş duruyor.` : o.x ? "Yanlış yaptığın konular aşağıda. Oku, sonra yalnızca onları tekrar çöz." : "Hiç yanlışın yok, bu set tamam.";
+    ana.innerHTML = `
+      <section class="bant bitis"><div class="ic">
+        <div><h1>${adet} soruda ${o.d}&nbsp;doğru${o.x ? `, ${o.x}&nbsp;yanlış` : ""}</h1><p>${set.ad}. ${yorum}</p>
+          <div class="git">${bos ? `<a class="dugme" href="#/coz/${set.id}/${ilkBos + 1}">Boş soruya git</a>` : ""}${o.x ? `<button type="button" class="dugme${bos ? " ikincil" : ""}" data-yanlis="${set.id}">${o.x} yanlışı tekrar çöz</button>` : ""}${sonraki ? `<a class="dugme${bos || o.x ? " ikincil" : ""}" href="#/coz/${sonraki.id}/1">${sonraki.ad}na geç</a>` : `<a class="dugme${bos || o.x ? " ikincil" : ""}" href="#/">Forma dön</a>`}</div></div>
+        <ol class="sonuc-form">${set.sorular.map((_, i) => satir(set, i, { canli: true })).join("")}</ol>
+      </div></section>
+      ${eksik.size ? `<section class="ic eksik"><h2>Tekrar bakman gereken konular</h2><ul>${[...eksik].sort((a, b) => b[1] - a[1]).map(([id, y]) => { const k = konuBul(id); return `<li><a href="#/konu/${k.bolum.no}/${id}"><b>${k.parca.ad}</b><span>${y} yanlış</span></a></li>`; }).join("")}</ul></section>` : ""}`;
+    yanlisDugmeleri();
+    scrollTo(0, 0);
   }
 
   function soruBaglantilari(id) {
@@ -117,12 +166,13 @@
     menu("konu" + b.no);
     document.title = `${b.ad} | Bulut Bilişim`;
     const numara = id => /^\d+(\.\d+)+$/.test(id) ? id + ". " : "";
-    const genis = matchMedia("(min-width: 1001px)").matches;
+    const genis = matchMedia("(min-width: 1101px)").matches;
     ana.innerHTML = `<div class="ders">
       <details class="icindekiler"${genis ? " open" : ""}><summary>Bu bölümdeki konular</summary><nav aria-label="Bölüm içindekiler"><ol>${b.parcalar.map(p => `<li><a href="#/konu/${b.no}/${p.id}" data-id="${p.id}">${numara(p.id)}${p.ad}</a></li>`).join("")}</ol></nav></details>
       <article class="ders-govde"><header><h1>${b.no === "ek" ? "" : b.no + ". bölüm: "}${b.ad}</h1><p>${b.giris}</p></header>
       ${b.parcalar.map(p => `<section class="parca" data-parca="${p.id}"><div class="anlatim"><h2>${numara(p.id)}${p.ad}</h2>${p.html}</div>${soruBaglantilari(p.id)}</section>`).join("")}
-      <div class="sayfa-son"><a class="dugme" href="#/coz/${b.no === "ek" ? "cikmis" : b.no}/1">${b.no === "ek" ? "Çıkmış soruları çöz" : b.no + ". bölüm sorularını çöz"}</a></div></article></div>`;
+      <div class="sayfa-son"><a class="dugme" href="#/coz/${b.no === "ek" ? "cikmis" : b.no}/1">${b.no === "ek" ? "Çıkmış soruları çöz" : b.no + ". bölüm sorularını çöz"}</a>${[-1, 1].map(y => { const k = KONULAR[KONULAR.indexOf(b) + y]; return k ? `<a class="dugme ikincil" href="#/konu/${k.no}">${y < 0 ? ikon("sol") : ""}${k.no === "ek" ? "Ek konular" : k.no + ". bölümü oku"}${y > 0 ? ikon("sag") : ""}</a>` : ""; }).join("")}</div></article></div>`;
+    semalariKur(ana);
     izleyici = new IntersectionObserver(g => g.forEach(e => {
       if (!e.isIntersecting) return;
       ana.querySelectorAll(".icindekiler a").forEach(a => a.classList.toggle("burada", a.dataset.id === e.target.dataset.parca));
@@ -143,19 +193,20 @@
     document.title = `${set.ad}, soru ${i + 1} | Bulut Bilişim`;
     const genis = matchMedia("(min-width: 861px)").matches;
     ana.innerHTML = `<div class="coz">
-      <div class="coz-ust"><h1 class="gizli">${set.ad}, soru ${i + 1}</h1><nav class="setler" aria-label="Soru setleri">${SETLER.map(s => `<a href="#/coz/${s.id}/1"${s === set ? ' aria-current="true"' : ""}>${s.id === "cikmis" ? "Çıkmış" : s.id + ". bölüm"}</a>`).join("")}</nav><ol class="serit" aria-label="Sorular"></ol></div>
+      <div class="coz-ust"><h1 class="okunan">${set.ad}, soru ${i + 1}</h1><nav class="setler" aria-label="Soru setleri">${SETLER.map(s => `<a href="#/coz/${s.id}/1"${s === set ? ' aria-current="true"' : ""}>${s.id === "cikmis" ? "Çıkmış" : s.id + ". bölüm"}</a>`).join("")}</nav><ol class="serit" aria-label="Sorular"></ol></div>
       <div class="masa">
         <section class="soru" aria-label="Soru">
           <p class="soru-kaynak">Soru ${i + 1} / ${set.sorular.length}. ${q.kaynak ? `Çıktığı sınav: ${q.kaynak}` : `Örnek alınan çıkmış soru: ${q.koken}`}</p>
           <h2>${q.s}</h2>
-          <div class="secenekler">${q.o.map((t, n) => `<button class="secenek" type="button" data-n="${n}"><span class="y">${HARF[n]}</span><span class="t">${t}</span><span class="h"></span></button>`).join("")}</div>
+          <div class="secenekler">${q.o.map((t, n) => `<button class="secenek" type="button" data-n="${n}">${yuvarlak(n)}<span class="t">${t}</span><span class="h"></span></button>`).join("")}</div>
           <div class="sonuc" role="status"></div>
           <div class="gezin"></div>
-          <p class="ipucu">Klavyeyle: A-E ile cevapla, ok tuşlarıyla sorular arasında geç.</p>
+          <p class="ipucu">Klavyeyle: A ile E arasındaki harflerle cevapla, ok tuşlarıyla sorular arasında geç.</p>
         </section>
         <details class="konu-yani" ${genis ? "open" : ""}><summary>Bu sorunun konusunu oku</summary><div class="anlatim"><h2>${k.parca.ad}</h2>${k.parca.html}<p><a href="#/konu/${k.bolum.no}/${k.parca.id}">Bölümün tamamında aç</a></p></div></details>
       </div></div>`;
     ana.querySelectorAll(".secenek").forEach(b => b.addEventListener("click", () => cevapla(+b.dataset.n)));
+    semalariKur(ana);
     cozGuncelle();
     scrollTo(0, 0);
   }
@@ -164,33 +215,38 @@
     if (durum(set, i) || n >= set.sorular[i].o.length) return;
     cevaplar[anahtar(set, i)] = n;
     kaydet();
-    cozGuncelle();
+    cozGuncelle(true);
+    $(".sonuc").scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   }
-  function cozGuncelle() {
+  function cozGuncelle(yeni) {
     const { set, i } = acik, q = set.sorular[i], s = durum(set, i), c = cevaplar[anahtar(set, i)];
     $(".serit").innerHTML = set.sorular.map((_, n) => {
       const x = durum(set, n);
       return `<li><a class="${x}" href="#/coz/${set.id}/${n + 1}" aria-label="Soru ${n + 1}${x === "d" ? ", doğru" : x === "x" ? ", yanlış" : ""}"${n === i ? ' aria-current="step"' : ""}>${n + 1}</a></li>`;
     }).join("");
+    const su = $(".serit [aria-current]"), serit = $(".serit");
+    serit.scrollLeft = su.offsetLeft - serit.offsetLeft - serit.clientWidth / 2 + 20;
     ana.querySelectorAll(".secenek").forEach((b, n) => {
       const dogru = s && n === q.d, yanlis = s === "x" && n === c;
       b.className = "secenek" + (n === c ? " secili" : "") + (dogru ? " d" : "") + (yanlis ? " x" : "");
       s ? b.setAttribute("aria-disabled", "true") : b.removeAttribute("aria-disabled");
-      $(".h", b).textContent = dogru ? "✓ Doğru cevap" : yanlis ? "✗ Senin cevabın" : "";
+      $(".y", b).outerHTML = yuvarlak(n, n === c, yeni === true ? 0 : undefined);
+      $(".h", b).innerHTML = dogru ? ikon("tik") + (n === c ? "Doğru bildin" : "Doğru cevap") : yanlis ? ikon("carpi") + "Senin cevabın" : "";
     });
     const r = $(".sonuc");
     r.className = "sonuc " + s;
-    r.innerHTML = s ? `<h3>${s === "d" ? "Doğru" : `Yanlış, doğrusu ${HARF[q.d]}`}</h3><p>${q.a}</p>${q.not ? `<p><b>Dikkat:</b> ${q.not}</p>` : ""}` : "";
-    const sonraki = i + 1 < set.sorular.length;
+    r.innerHTML = s ? `<h3>${s === "d" ? "Doğru" : `Yanlış, doğrusu ${HARF[q.d]}`}</h3><p>${q.a}</p>${q.not ? `<p><b>Dikkat:</b> ${q.not}</p>` : ""}<button class="metin-dugme tekrar" type="button">Bu soruyu tekrar çöz</button>` : "";
+    const son = i + 1 === set.sorular.length;
     const g = $(".gezin");
-    g.innerHTML = `${i ? `<a class="dugme ikincil" href="#/coz/${set.id}/${i}">Önceki</a>` : ""}<a class="dugme${s ? "" : " ikincil"}" href="${sonraki ? `#/coz/${set.id}/${i + 2}` : "#/"}">${sonraki ? "Sonraki soru" : "Forma dön"}</a>${s ? `<button class="metin-dugme tekrar" type="button">Bu soruyu tekrar çöz</button>` : ""}`;
-    const t = $(".tekrar", g);
+    g.innerHTML = `${i ? `<a class="dugme ikincil" href="#/coz/${set.id}/${i}">${ikon("sol")}Önceki</a>` : ""}<span class="yer" aria-hidden="true">${i + 1} / ${set.sorular.length}</span><a class="dugme ileri${s ? "" : " ikincil"}" href="${son ? `#/sonuc/${set.id}` : `#/coz/${set.id}/${i + 2}`}">${son ? "Sonucu gör" : "Sonraki"}${ikon("sag")}</a>`;
+    const t = $(".tekrar", r);
     if (t) t.addEventListener("click", () => { delete cevaplar[anahtar(set, i)]; kaydet(); cozGuncelle(); $(".secenek").focus(); });
   }
   document.addEventListener("keydown", e => {
     if (!acik || e.ctrlKey || e.metaKey || e.altKey) return;
     const n = HARF.indexOf(e.key.toUpperCase());
     if (e.key.length === 1 && n >= 0) return cevapla(n);
+    if (e.target.closest("input, .konu-yani button")) return;
     const yeni = acik.i + (e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0);
     if (yeni !== acik.i && yeni >= 0 && yeni < acik.set.sorular.length) location.hash = `#/coz/${acik.set.id}/${yeni + 1}`;
   });
@@ -201,9 +257,30 @@
     const [, sayfa, a, b] = decodeURIComponent(location.hash).split("/");
     if (sayfa === "konu") konuSayfasi(a, b);
     else if (sayfa === "coz") cozSayfasi(a, b);
+    else if (sayfa === "sonuc") sonucSayfasi(a);
     else { anaSayfa(); scrollTo(0, 0); }
     if (ilk !== true) ana.focus({ preventScroll: true });
   }
+  const TEMA = "bulut-final-tema", kok = document.documentElement, temaDugmesi = document.getElementById("tema");
+  function temaCiz() {
+    const koyu = kok.dataset.tema === "koyu";
+    temaDugmesi.innerHTML = ikon(koyu ? "gunes" : "ay");
+    temaDugmesi.setAttribute("aria-label", koyu ? "Açık renklere geç" : "Koyu renklere geç");
+    temaDugmesi.title = temaDugmesi.getAttribute("aria-label");
+    $("meta[name=theme-color]").content = koyu ? "#211e27" : "#b81f62";
+  }
+  temaDugmesi.addEventListener("click", () => {
+    kok.dataset.tema = kok.dataset.tema === "koyu" ? "acik" : "koyu";
+    try { localStorage.setItem(TEMA, kok.dataset.tema); } catch (e) { /* applies to this visit only */ }
+    temaCiz();
+  });
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", e => {
+    let secim = null;
+    try { secim = localStorage.getItem(TEMA); } catch (x) { /* no stored choice */ }
+    if (!secim) { kok.dataset.tema = e.matches ? "koyu" : "acik"; temaCiz(); }
+  });
+  temaCiz();
+
   addEventListener("hashchange", yonlendir);
   yonlendir(true);
 })();
