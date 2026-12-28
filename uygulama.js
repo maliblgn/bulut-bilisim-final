@@ -19,9 +19,13 @@
     return { ...soru, o, d };
   }
   const SETLER = [
-    { id: "cikmis", ad: "Çıkmış sorular", sorular: window.CIKMIS },
-    ...["5", "6", "7"].map(n => ({ id: n, ad: n + ". bölüm soruları", sorular: window.TUREMIS[n].map((q, i) => yerlestir(q, i, n)) }))
+    { id: "cikmis", ad: "Finalde çıkanlar", kisa: "Final", gec: "Finalde çıkanlara geç", sinav: "final", sorular: window.CIKMIS },
+    { id: "vize", ad: "Vizede çıkanlar", kisa: "Vize", gec: "Vizede çıkanlara geç", sinav: "vize", sorular: window.VIZE },
+    ...["5", "6", "7"].map(n => ({ id: n, ad: n + ". bölüm soruları", kisa: n + ". bölüm", gec: n + ". bölüm sorularına geç", sorular: window.TUREMIS[n].map((q, i) => yerlestir(q, i, n)) }))
   ];
+  // The site prepares for the final, so the guided order leaves midterm questions to the end.
+  const SIRA = [...SETLER.filter(s => s.id !== "vize"), SETLER.find(s => s.id === "vize")];
+  const sinavli = (metin, sinav) => metin.replace(/(\d{4}) \//g, `$1 ${sinav} /`);
   const TOPLAM = SETLER.reduce((t, s) => t + s.sorular.length, 0);
 
   let cevaplar = {};
@@ -47,7 +51,7 @@
     return o;
   }
   function siradaki() {
-    for (const set of SETLER) for (let i = 0; i < set.sorular.length; i++) if (!durum(set, i)) return { set, i };
+    for (const set of SIRA) for (let i = 0; i < set.sorular.length; i++) if (!durum(set, i)) return { set, i };
     return null;
   }
 
@@ -98,8 +102,8 @@
       <section class="bant acilis"><div class="ic">
         <div class="acilis-soz">
           <h1>Formu doldur, finale hazır ol</h1>
-          <p>${TOPLAM} soru: 22'si geçmiş finallerden, 60'ı onlara benzetilerek hazırlandı. Her sorunun konu anlatımı aynı ekranda durur.</p>
-          ${git ? `<a class="dugme" href="#/coz/${git.set.id}/${git.i + 1}">${cozulen ? "Kaldığın yerden devam et" : "Çıkmış sorulardan başla"}${ikon("sag")}</a>`
+          <p>${TOPLAM} soru: 35'i finallerde, 43'ü vizelerde çıktı, 60'ı çıkmış sorulara benzetilerek hazırlandı. Her sorunun konu anlatımı aynı ekranda durur.</p>
+          ${git ? `<a class="dugme" href="#/coz/${git.set.id}/${git.i + 1}">${cozulen ? "Kaldığın yerden devam et" : "Finalde çıkanlardan başla"}${ikon("sag")}</a>`
                 : `<p><b>Formun tamamı dolu.</b> Yanlışlarını aşağıdaki formdan tekrar çözebilirsin.</p>`}
         </div>
         <div class="kesit"><h2>${kesit.ad}</h2><ol>${kesit.sorular.slice(bas, bas + 6).map((_, n) => satir(kesit, bas + n, { canli: true, sirada: git && bas + n === git.i })).join("")}</ol></div>
@@ -107,10 +111,10 @@
       <section class="ic yollar"><h2>Önce oku, sonra çöz</h2><ul>${KONULAR.filter(k => k.no !== "ek").map(k => {
         const set = SETLER.find(s => s.id === k.no), o = ozet(set), n = o.d + o.x;
         return `<li class="bolum-yolu"><span class="no" aria-hidden="true">${k.no}</span><div><h3><span class="okunan">${k.no}. bölüm: </span>${k.ad}</h3><p>${k.giris}</p><p class="olcu">${k.parcalar.length} konu, ${set.sorular.length} soru${n ? `. ${n} tanesini çözdün, ${o.d} doğru.` : ""}</p></div><div class="git"><a class="dugme ikincil" href="#/konu/${k.no}">Oku<span class="okunan">, ${k.no}. bölüm</span></a><a class="dugme" href="#/coz/${k.no}/1">Çöz<span class="okunan">, ${k.no}. bölüm</span></a></div></li>`;
-      }).join("")}</ul></section>
+      }).join("")}</ul><p class="klasik-yol"><b>2022 ve 2023 finallerinde aynı klasik soru çıktı, 30-35 puan.</b> <a href="#/konu/5/klasik">Soruyu ve örnek cevabı oku</a></p></section>
       <section class="ic tam">
         <div class="tam-ust"><h2>Cevap formun</h2><p>${cozulen ? `${TOPLAM} sorudan ${cozulen} tanesi çözüldü: ${top.d} doğru, ${top.x} yanlış.` : "Çözdükçe dolar. Cevapların bu tarayıcıda saklanır."}</p></div>
-        <div class="secici form-sec" role="group" aria-label="Formda gösterilen set">${SETLER.map(s => `<button type="button" data-set="${s.id}" aria-pressed="${s.id === formSet}">${s.id === "cikmis" ? "Çıkmış" : s.id + ". bölüm"}</button>`).join("")}</div>
+        <div class="secici form-sec" role="group" aria-label="Formda gösterilen set">${SETLER.map(s => `<button type="button" data-set="${s.id}" aria-pressed="${s.id === formSet}">${s.kisa}</button>`).join("")}</div>
         <div class="optik">${SETLER.map(sutun).join("")}</div>
         ${cozulen ? `<div class="alt-bilgi"><p>Cevapların bu tarayıcıda saklanır.</p><button class="metin-dugme" id="sil" type="button">Bütün cevapları sil</button></div>` : ""}
       </section>`;
@@ -132,10 +136,10 @@
   }
 
   function sonucSayfasi(setId) {
-    const set = SETLER.find(s => s.id === setId) || SETLER[0], n = SETLER.indexOf(set);
+    const set = SETLER.find(s => s.id === setId) || SETLER[0];
     const o = ozet(set), adet = set.sorular.length, bos = adet - o.d - o.x;
     const ilkBos = set.sorular.findIndex((_, i) => !durum(set, i));
-    const sonraki = SETLER[n + 1];
+    const sonraki = SIRA[SIRA.indexOf(set) + 1];
     const eksik = new Map();
     set.sorular.forEach((q, i) => { if (durum(set, i) === "x") eksik.set(q.konu, (eksik.get(q.konu) || 0) + 1); });
     menu("coz");
@@ -144,7 +148,7 @@
     ana.innerHTML = `
       <section class="bant bitis"><div class="ic">
         <div><h1>${adet} soruda ${o.d}&nbsp;doğru${o.x ? `, ${o.x}&nbsp;yanlış` : ""}</h1><p>${set.ad}. ${yorum}</p>
-          <div class="git">${bos ? `<a class="dugme" href="#/coz/${set.id}/${ilkBos + 1}">Boş soruya git</a>` : ""}${o.x ? `<button type="button" class="dugme${bos ? " ikincil" : ""}" data-yanlis="${set.id}">${o.x} yanlışı tekrar çöz</button>` : ""}${sonraki ? `<a class="dugme${bos || o.x ? " ikincil" : ""}" href="#/coz/${sonraki.id}/1">${sonraki.ad}na geç</a>` : `<a class="dugme${bos || o.x ? " ikincil" : ""}" href="#/">Forma dön</a>`}</div></div>
+          <div class="git">${bos ? `<a class="dugme" href="#/coz/${set.id}/${ilkBos + 1}">Boş soruya git</a>` : ""}${o.x ? `<button type="button" class="dugme${bos ? " ikincil" : ""}" data-yanlis="${set.id}">${o.x} yanlışı tekrar çöz</button>` : ""}${sonraki ? `<a class="dugme${bos || o.x ? " ikincil" : ""}" href="#/coz/${sonraki.id}/1">${sonraki.gec}</a>` : `<a class="dugme${bos || o.x ? " ikincil" : ""}" href="#/">Forma dön</a>`}</div></div>
         <ol class="sonuc-form">${set.sorular.map((_, i) => satir(set, i, { canli: true })).join("")}</ol>
       </div></section>
       ${eksik.size ? `<section class="ic eksik"><h2>Tekrar bakman gereken konular</h2><ul>${[...eksik].sort((a, b) => b[1] - a[1]).map(([id, y]) => { const k = konuBul(id); return `<li><a href="#/konu/${k.bolum.no}/${id}"><b>${k.parca.ad}</b><span>${y} yanlış</span></a></li>`; }).join("")}</ul></section>` : ""}`;
@@ -157,7 +161,7 @@
     SETLER.forEach(set => {
       const i = set.sorular.findIndex(q => q.konu === id);
       const n = set.sorular.filter(q => q.konu === id).length;
-      if (n) b.push(`<a href="#/coz/${set.id}/${i + 1}">${set.id === "cikmis" ? "Bu konudan çıkmış" : "Bu konudan türetilmiş"} ${n} soru</a>`);
+      if (n) b.push(`<a href="#/coz/${set.id}/${i + 1}">Bu konudan ${set.sinav ? set.sinav + "de çıkmış" : "türetilmiş"} ${n} soru</a>`);
     });
     return b.length ? `<div class="parca-son">${b.join("")}</div>` : "";
   }
@@ -172,7 +176,7 @@
       <details class="icindekiler"${genis ? " open" : ""}><summary>Bu bölümdeki konular</summary><nav aria-label="Bölüm içindekiler"><ol>${b.parcalar.map(p => `<li><a href="#/konu/${b.no}/${p.id}" data-id="${p.id}">${numara(p.id)}${p.ad}</a></li>`).join("")}</ol></nav></details>
       <article class="ders-govde"><header><h1>${b.no === "ek" ? "" : b.no + ". bölüm: "}${b.ad}</h1><p>${b.giris}</p></header>
       ${b.parcalar.map(p => `<section class="parca" data-parca="${p.id}"><div class="anlatim"><h2>${numara(p.id)}${p.ad}</h2>${p.html}</div>${soruBaglantilari(p.id)}</section>`).join("")}
-      <div class="sayfa-son"><a class="dugme" href="#/coz/${b.no === "ek" ? "cikmis" : b.no}/1">${b.no === "ek" ? "Çıkmış soruları çöz" : b.no + ". bölüm sorularını çöz"}</a>${[-1, 1].map(y => { const k = KONULAR[KONULAR.indexOf(b) + y]; return k ? `<a class="dugme ikincil" href="#/konu/${k.no}">${y < 0 ? ikon("sol") : ""}${k.no === "ek" ? "Ek konular" : k.no + ". bölümü oku"}${y > 0 ? ikon("sag") : ""}</a>` : ""; }).join("")}</div></article></div>`;
+      <div class="sayfa-son"><a class="dugme" href="#/coz/${b.no === "ek" ? "cikmis" : b.no}/1">${b.no === "ek" ? "Finalde çıkanları çöz" : b.no + ". bölüm sorularını çöz"}</a>${b.no === "ek" ? '<a class="dugme" href="#/coz/vize/1">Vizede çıkanları çöz</a>' : ""}${[-1, 1].map(y => { const k = KONULAR[KONULAR.indexOf(b) + y]; return k ? `<a class="dugme ikincil" href="#/konu/${k.no}">${y < 0 ? ikon("sol") : ""}${k.no === "ek" ? "Ek konular" : k.no + ". bölümü oku"}${y > 0 ? ikon("sag") : ""}</a>` : ""; }).join("")}</div></article></div>`;
     semalariKur(ana);
     parcalariIzle(parcaId);
   }
@@ -203,7 +207,7 @@
       <article class="ders-govde"><header><nav class="setler" aria-label="Özeti okunacak bölüm">${KONULAR.map(k => `<a href="#/ozet/${k.no}"${k === b ? ' aria-current="page"' : ""}>${kisa(k)}</a>`).join("")}</nav>
         <h1>${b.no === "ek" ? "Özet: " : b.no + ". bölüm özeti: "}${b.ad}</h1><p>${oz.giris}</p><p class="olcu">Okuması yaklaşık ${Math.max(1, Math.round(kelime / 180))} dakika.</p></header>
       ${parcalar.map(p => `<section class="parca" data-parca="${p.id}"><div class="anlatim"><h2>${p.ad}</h2>${p.html}</div>${p.konular.length ? `<div class="ayrinti"><b>Ayrıntılı anlatım</b>${p.konular.map(id => { const k = konuBul(id); return `<a href="#/konu/${k.bolum.no}/${id}">${k.parca.ad}</a>`; }).join("")}</div>` : ""}</section>`).join("")}
-      <div class="sayfa-son"><a class="dugme" href="#/coz/${b.no === "ek" ? "cikmis" : b.no}/1">${b.no === "ek" ? "Çıkmış soruları çöz" : b.no + ". bölüm sorularını çöz"}</a><a class="dugme ikincil" href="#/konu/${b.no}">Ayrıntılı anlatımı oku</a></div></article></div>`;
+      <div class="sayfa-son"><a class="dugme" href="#/coz/${b.no === "ek" ? "cikmis" : b.no}/1">${b.no === "ek" ? "Finalde çıkanları çöz" : b.no + ". bölüm sorularını çöz"}</a><a class="dugme ikincil" href="#/konu/${b.no}">Ayrıntılı anlatımı oku</a></div></article></div>`;
     semalariKur(ana);
     parcalariIzle(parcaId);
   }
@@ -219,10 +223,10 @@
     document.title = `${set.ad}, soru ${i + 1} | Bulut Bilişim`;
     const genis = matchMedia("(min-width: 861px)").matches;
     ana.innerHTML = `<div class="coz">
-      <div class="coz-ust"><h1 class="okunan">${set.ad}, soru ${i + 1}</h1><nav class="setler" aria-label="Soru setleri">${SETLER.map(s => `<a href="#/coz/${s.id}/1"${s === set ? ' aria-current="true"' : ""}>${s.id === "cikmis" ? "Çıkmış" : s.id + ". bölüm"}</a>`).join("")}</nav><ol class="serit" aria-label="Sorular"></ol></div>
+      <div class="coz-ust"><h1 class="okunan">${set.ad}, soru ${i + 1}</h1><nav class="setler" aria-label="Soru setleri">${SETLER.map(s => `<a href="#/coz/${s.id}/1"${s === set ? ' aria-current="true"' : ""}>${s.kisa}</a>`).join("")}</nav><ol class="serit" aria-label="Sorular"></ol></div>
       <div class="masa">
         <section class="soru" aria-label="Soru">
-          <p class="soru-kaynak">Soru ${i + 1} / ${set.sorular.length}. ${q.kaynak ? `Çıktığı sınav: ${q.kaynak}` : `Örnek alınan çıkmış soru: ${q.koken}`}</p>
+          <p class="soru-kaynak">Soru ${i + 1} / ${set.sorular.length}. ${q.kaynak ? `Çıktığı sınav: ${sinavli(q.kaynak, set.sinav)}` : `Örnek alınan çıkmış soru: ${sinavli(q.koken, "final")}`}</p>
           <h2>${q.s}</h2>
           <div class="secenekler">${q.o.map((t, n) => `<button class="secenek" type="button" data-n="${n}">${yuvarlak(n)}<span class="t">${t}</span><span class="h"></span></button>`).join("")}</div>
           <div class="sonuc" role="status"></div>

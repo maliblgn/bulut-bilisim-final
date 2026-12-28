@@ -56,17 +56,18 @@ window.OZETLER = {
 <p>Bunlara ek olarak <b>VM geri alma</b>, eski anlık görüntüye dönüp izleri siler. <b>Kötücül VM oluşturma</b>, içinde truva atı olan bir imajı herkese sunar. Sanal ağda <b>ARP kandırması</b> yapılabilir, <b>paylaşılan hafıza</b> üzerinden bulutun iç yapısı öğrenilebilir.</p>
 <h4>İnsanı ve gözü aldatanlar</h4>
 <p><b>Kimlik avı</b> seni kandırıp bilgini kendi elinle verdirir. <b>Sesli steganografi</b> zararlı kodu sıradan bir ses dosyasının içine saklar.</p>` },
-{ id: "savunma", ad: "Savunmalar", konular: ["5.2.2a", "5.2.2b", "5.2.2c", "5.2.2d"], html: `
+{ id: "savunma", ad: "Savunmalar", konular: ["5.2.2a", "5.2.2b", "5.2.2c", "5.2.2d", "klasik"], html: `
 <p><b>Hesabı korumak.</b> Parolanın yanına ikinci bir kanıt eklenir: telefona gelen kod, parmak izi, yüz tanıma. Bulut Güvenlik Birliği'nin rehberi rol tabanlı erişim, görev ayrımı ve parolanın <b>90 günde</b> bir yenilenmesini ister. Mobil kullanıcı için yer değiştirdikçe değişen <b>dinamik kimlik bilgisi</b>, kimlik avına karşı <b>federe kimlik yönetimi</b> önerilir.</p>
 <p><b>DoS'u fark etmek.</b> Üç tespit yöntemi vardır. <b>Eylem belirleme</b> paket başlıklarındaki olağandışı hareketi, <b>değişim noktası belirleme</b> trafiğin aniden değiştiği anı (Cusum), <b>dalga tabanlı sinyal analizi</b> tuhaf frekansları arar. Bunlar saldırı değildir.</p>
 <p><b>DoS'u durdurmak.</b> Bilgisayarların zombiye dönüşmesi önlenir, zombileri yöneten işleyiciler kapatılır. Saldırgan <b>honeypot</b> denen sahte ve zayıf bir sisteme saptırılır. Yük <b>load balancing</b> ile dağıtılır, trafik <b>throttling</b> ile kısılır. Sonrasında loglardan kaynak aranır.</p>
 <p><b>Sızan veriyi işe yaramaz kılmak.</b> Veri anlamsız parçalara bölünüp dağıtılır, sayısal imzayla korunur ya da şifrelenir. Üç özel şifreleme vardır: <mark>homomorfik</mark> şifreleme şifreyi çözmeden işlem yapar, <b>vekil yeniden şifreleme</b> veriyi başka birinin anahtarına çevirir, <b>özellik tabanlı</b> şifrelemede veriyi yalnızca nitelikleri uyan kişi açar.</p>
-<p><b>VM'i ve ağı korumak.</b> İmajın <b>hash</b> değeri saklanır, uymuyorsa biri kurcalamıştır. <b>Mirage</b> imajları yönetip tarar, <b>clustering</b> anormal davranan VM'leri toplu yakalar. <b>OpenStack</b> yan kanala karşı hedefi gizler, <b>TVD</b> sanal ağı sertifika ve VPN ile korur. <b>Snort</b> botneti tespit eder, <b>OpenFlow</b> kötü trafiği düşürür. Steganografiye karşı <b>filigran</b> birlikte kullanılır.</p>` }
+<p><b>VM'i ve ağı korumak.</b> İmajın <b>hash</b> değeri saklanır, uymuyorsa biri kurcalamıştır. <b>Mirage</b> imajları yönetip tarar, <b>clustering</b> anormal davranan VM'leri toplu yakalar. <b>OpenStack</b> yan kanala karşı hedefi gizler, <b>TVD</b> sanal ağı sertifika ve VPN ile korur. <b>Snort</b> botneti tespit eder, <b>OpenFlow</b> kötü trafiği düşürür. Steganografiye karşı <b>filigran</b> birlikte kullanılır.</p>
+<p>Saldırı ve savunmaların tamamı, 2022 ve 2023 finallerinde <b>30-35 puanlık klasik soru</b> olarak soruldu. Örnek cevabı aşağıdaki bağlantıda.</p>` }
   ],
   son: [
 ["Denetleme ve gözetleme", "Veri yönetimi"], ["XML ve takas", "SAML"], ["Parolayı açığa çıkarmadan paylaşma", "OAuth"], ["Yetkiye göre erişim, XML", "XACML"],
 ["Hipervizörün kontrolünden kurtulma", "VM kaçışı"], ["Bir VM'den başka VM'e girme", "VM atlama"], ["Donanımlar arası taşınma", "Güvensiz VM göçü"], ["Anlık görüntüye dönme", "VM geri alma"],
-["Silinen verinin geri getirilmesi", "Veri temizleme saldırısı"], ["Şifreyi çözmeden işlem", "Homomorfik şifreleme"], ["Agobot, Mstream, Trinoo", "DoS saldırı araçları"], ["Snort, Mirage, OpenFlow, OpenStack", "Savunma araçları"], ["Yılda 4,38 saat kesinti", "%99,95 erişilebilirlik"]
+["Silinen verinin geri getirilmesi", "Veri temizleme saldırısı"], ["Şifreyi çözmeden işlem", "Homomorfik şifreleme"], ["Agobot, Mstream, Trinoo", "DoS saldırı araçları"], ["Snort, Mirage, OpenFlow, OpenStack", "Savunma araçları"], ["Yılda 4,38 saat kesinti", "%99,95 erişilebilirlik"], ["Geçici kesintiler", "Güvenlik katmanı değil"], ["Çok sayıda istemci bilgisayar", "DoS saldırısı"], ["İşleyicileri etkisizleştirmek", "DoS'u durdurma, belirleme değil"]
   ]
 },
 "6": {
@@ -142,7 +143,7 @@ window.OZETLER = {
   ]
 },
 "ek": {
-  giris: "3. ve 8. bölümden yalnızca çıkmış soruların dokunduğu yerler.",
+  giris: "1, 2, 3, 4 ve 8. bölümden yalnızca çıkmış soruların dokunduğu yerler.",
   parcalar: [
 { id: "kamu", ad: "Kamuda bulut", konular: ["ek.kamu"], html: `
 <p>Faydaları tanıdıktır: kaynak havuzu, maliyet tasarrufu, ölçeklenebilirlik, çeviklik, self-servis, kesintisiz güncelleme, ölçülebilir hizmet, küresel erişim ve yeşil teknoloji.</p>
@@ -151,10 +152,21 @@ window.OZETLER = {
 <p>Sözleşme tarafında dört başlık vardır: uygulanacak hukuk ve yetkili mahkeme, sözleşmenin <b>mesafeli</b> (yüz yüze gelmeden kurulan) olması, şartların değiştirilmesi ve garanti yükümlülüğü. <b>Mahkeme celbi ve e-keşif</b> bunlardan değildir, yargı denetiminin konusudur.</p>
 <p>Tüketicinin aleyhine ve dürüstlük kuralına aykırı maddeye <mark>haksız şart</mark> denir. Sağlayıcının özen eksikliğinden doğan sorumluluğunu sınırlayan madde de haksız şarttır ve geçersizdir.</p>` },
 { id: "buyukveri", ad: "Türkiye'den örnekler", konular: ["ek.buyukveri"], html: `
-<p>Türkiye listesi dört maddedir: <mark>Turkcell ve Anadolu Jet</mark>, Avea IntelliMap, <mark>Software AG Türkiye</mark> ve Anadolu Bilişim. Anadolu Jet, uçacağı şehirleri seçerken Turkcell'in büyük verisinden yararlandı. Dünyadan örnekler ise Amazon, iCloud, Google App Engine, Azure, IBM Blue Cloud ve Hadoop'tur.</p>` }
+<p>Türkiye listesi dört maddedir: <mark>Turkcell ve Anadolu Jet</mark>, Avea IntelliMap, <mark>Software AG Türkiye</mark> ve Anadolu Bilişim. Anadolu Jet, uçacağı şehirleri seçerken Turkcell'in büyük verisinden yararlandı. Dünyadan örnekler ise Amazon, iCloud, Google App Engine, Azure, IBM Blue Cloud ve Hadoop'tur.</p>` },
+{ id: "temel", ad: "Bulutun temeli", konular: ["ek.temel", "ek.ozellik", "ek.avantaj", "ek.bilesen", "ek.gelisim"], html: `
+<p>NIST'e göre bulutun beş temel unsuru vardır: isteğe bağlı kendi kendine hizmet, geniş ağ erişimi, ortak kaynak havuzu, çabukluk ve esneklik, ölçülebilir hizmet. <b>Araç satın almak</b> bunlardan değildir, çünkü bulutta kullandığın kadar ödersin.</p>
+<p>Avantajların başında tasarruf, zaman, sınırsız esneklik ve erişim kolaylığı gelir. Karşılığında güvenlik kaygısı, kesintiler, satıcı kilidi ve <mark>sınırlı kontrol</mark> vardır: altyapıyı sağlayıcı yönetir, sen yalnızca kendi uygulamana ve verine karışırsın.</p>
+<p>Üç bileşeni vardır: hizmeti kullanan <b>tüketici</b>, sunan <b>servis sağlayıcı</b> ve onun üstüne yeni uygulama yapan <b>servis geliştirici</b>. Gelişim sırası <mark>ana bilgisayar, kişisel bilgisayar, ağlar, internet</mark> ve ardından buluttur. İnternetin temeli ARPANET'tir, ilk gerçek bulut hizmeti Amazon S3'tür.</p>` },
+{ id: "yetki", ad: "Yetki ve depolama", konular: ["ek.hizmet", "ek.depolama"], html: `
+<p>IaaS'ta işletim sisteminden yukarısını, PaaS'ta yalnızca uygulama ve veriyi sen yönetirsin. <mark>SaaS'ta hiçbir yetkin yoktur</mark>, güncellemeyi de sağlayıcı yapar. Veriler internete bağlı uzak sunucularda durur. Hizmetin hep açık kalması için dağınık veri merkezlerinde tutulur.</p>` },
+{ id: "sanal", ad: "Sanallaştırma", konular: ["ek.sanallastirma", "ek.sanal"], html: `
+<p>Donanımı sanal makinelere <b>hipervizör</b> paylaştırır. Tek programı çalıştıran <b>proses</b> sanal makinesine örnek JVM ve .NET'tir, hedefi "bir kez yaz, her yerde çalıştır"dır. Dört sınıf vardır: <mark>donanım, uygulama, masaüstü, oturum</mark>.</p>
+<p>Ticari olanların başında <mark>VMware</mark>, Microsoft Virtual PC ve Parallels gelir. VirtualBox, Xen, KVM, QEMU, LilyVM ve SheepShaver ise açık kaynak kodludur.</p>` },
+{ id: "veri", ad: "Büyük veri ve veri yönetimi", konular: ["ek.veri", "ek.yonetim"], html: `
+<p>Büyük verinin 5V'si çeşitlilik, hız, hacim, gerçeklik ve değerdir. Veri yapısal, yarı yapısal (<mark>XML, JSON</mark>) ya da yapısal olmayan türdedir. Veri yönetiminin aşamaları güvenlik, şifreleme, sıkıştırma, depolama, yedekleme, hareket ve analizdir. Platform seçerken teknolojinin ihtiyaca uymasına ve hizmet düzeyinin açık yazılmasına bakılır.</p>` }
   ],
   son: [
-["Birlikte çalışabilirlik, veri taşınabilirliği", "Fayda değil, sorun"], ["Özen sorumluluğunu sınırlayan madde", "Haksız şart, geçersiz"], ["Mahkeme celbi ve e-keşif", "Yargı denetimi"], ["Anadolu Jet", "Turkcell'in büyük verisi"]
+["Birlikte çalışabilirlik, veri taşınabilirliği", "Fayda değil, sorun"], ["Özen sorumluluğunu sınırlayan madde", "Haksız şart, geçersiz"], ["Mahkeme celbi ve e-keşif", "Yargı denetimi"], ["Anadolu Jet", "Turkcell'in büyük verisi"], ["Araç satın alımı", "Temel unsur değil"], ["Sınırlı kontrol", "Dezavantaj"], ["LilyVM, QEMU, SheepShaver", "Açık kaynak, ticari değil"], ["SaaS'ta kullanıcının yetkisi", "Yok"], ["Bir kez yaz, her yerde çalıştır", "Proses sanallaştırma"], ["XML, JSON", "Yarı yapısal veri"], ["Kullanım bir hafta çok, sonra az", "Esneklik"]
   ]
 }
 };

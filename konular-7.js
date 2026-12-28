@@ -131,8 +131,8 @@ window.KONULAR.push({
   ]
 });
 window.KONULAR.push({
-  no: "ek", ad: "Diğer bölümlerden çıkanlar", dosya: "3.4, 8.1 ve 8.2",
-  giris: "Çıkmış soruların bir kısmı 3. ve 8. bölümden gelmiş. Burada yalnızca o sorulara yetecek kadarı var.",
+  no: "ek", ad: "Diğer bölümlerden çıkanlar", dosya: "1, 2, 3, 4 ve 8. bölümden parçalar",
+  giris: "Çıkmış soruların bir kısmı 1, 2, 3, 4 ve 8. bölümden gelmiş. Vize konuları da burada. Burada yalnızca o sorulara yetecek kadarı var.",
   parcalar: [
 { id: "ek.kamu", ad: "Kamuda bulut: faydalar ve sorunlar", html: `
 <h4>Faydalar</h4>
@@ -160,6 +160,97 @@ window.KONULAR.push({
 <p>3.4'teki liste dört maddeden oluşuyor:</p>
 <ol><li><mark>Turkcell ve Anadolu Jet</mark></li><li>Avea IntelliMap</li><li><mark>Software AG Türkiye</mark></li><li>Anadolu Bilişim Teknoloji Çözümleri ve Hizmetleri</li></ol>
 <p class="ornek">Anadolu Jet hangi şehirler arasında uçacağına karar verirken Turkcell'in büyük verisinden yararlandı: insanlar en çok nereden nereye gidiyor?</p>
-<p>Dünyadan örnekler: Amazon, Apple iCloud, Google App Engine, Microsoft Azure, IBM Blue Cloud, Apache Hadoop.</p>` }
+<p>Dünyadan örnekler: Amazon, Apple iCloud, Google App Engine, Microsoft Azure, IBM Blue Cloud, Apache Hadoop.</p>` },
+{ id: "ek.temel", ad: "Bulutun beş temel unsuru", html: `
+<p>1.1'deki NIST tanımına göre bir hizmete bulut diyebilmek için beş unsur gerekir:</p>
+<dl>
+<dt>İsteğe bağlı, kendi kendine hizmet</dt><dd>İhtiyacın olanı kimseyi aramadan kendin alırsın.</dd>
+<dt>Geniş ağ erişimi</dt><dd>Telefondan, tabletten, bilgisayardan, her yerden ulaşırsın.</dd>
+<dt>Ortak kaynak havuzu</dt><dd>Sunucular ve depolama, müşteriler arasında paylaşılır.</dd>
+<dt>Çabukluk ve esneklik</dt><dd>Kapasite ihtiyaca göre hızla artar ya da azalır.</dd>
+<dt>Ölçülebilir hizmet</dt><dd>Kullanımın ölçülür, kullandığın kadar ödersin.</dd>
+</dl>
+<p class="ornek">Evdeki elektrik gibi. Düğmeye basınca gelir, her prizden alırsın, santrali komşularla paylaşırsın, sayaç ne yazarsa onu ödersin. Santral satın almazsın.</p>
+<p class="sinav">2022'de yanlış seçenek <b>araç satın alımıydı</b>. Bulutun fikri satın almak değil, kullandıkça ödemektir.</p>` },
+{ id: "ek.avantaj", ad: "Bulutun avantajları ve dezavantajları", html: `
+<h4>Avantajlar</h4>
+<p>Düşük donanım maliyeti, <mark>zaman avantajı</mark>, düşük yazılım maliyeti, <mark>sınırsız esneklik</mark>, uyumluluk, güvenlik ve güncelleme, yönetilebilirlik, erişim kolaylığı, stratejik yön, <mark>tasarruf</mark>.</p>
+<h4>Dezavantajlar</h4>
+<p>Güvenlik, sistem güncellemeleri, firma güvenilirliği ve eğitimli personel, planlı ve plansız kesintiler, sabit internet hızı gerekmesi, satıcı kilidi (vendor lock-in), uygulamanın yavaş çalışması, <mark>sınırlı kontrol</mark>, yazılım lisanslama.</p>
+<p class="ornek">Kiralık evde çatı akınca ev sahibi uğraşır, bu avantajdır. Ama duvarı istediğin gibi yıkamazsın, bu da sınırlı kontroldür.</p>
+<p class="sinav">"Sınırsız esneklik" ile "sınırlı kontrol" yan yana verilip şaşırtıyor. Esneklik avantaj, sınırlı kontrol dezavantajdır. Vizede <b>uyumluluk</b> ve <b>yönetilebilirlik</b> de "dezavantaj olmayan" diye soruldu.</p>
+<p>Yazılım lisanslama neden sorun? Eski lisanslar bilgisayar sayısına göre verilir. Bulutta sunucu sayısı esnekçe değiştiği için bu yöntem tutmaz.</p>` },
+{ id: "ek.sanal", ad: "Sanal makine yazılımları: açık kaynak mı, ticari mi?", html: `
+<p>3.1 bu yazılımları iki gruba ayırır:</p>
+<dl>
+<dt>Açık kaynak kodlu</dt><dd>VirtualBox, Xen, Bochs, CoLinux, FAUmachine, Hercules emulator, KVM, <b>LilyVM</b>, <b>QEMU</b>, <b>SheepShaver</b>.</dd>
+<dt>Ticari</dt><dd><mark>VMware</mark>, Microsoft Virtual PC, VM/CMS, Parallels Workstation, Parallels Desktop for Mac, vThere, SVISTA, Trango, Virtual Iron Software.</dd>
+</dl>
+<p class="sinav">Hepsini ezberlemek zor. Ticari tarafta <b>VMware, Microsoft ve Parallels</b> adlarını bil, çıkmış soruların çoğuna yeter. Ama <b>Trango</b> ve <b>SVISTA</b> da ticari olarak soruldu, <b>Xen</b> ise açık kaynak olarak.</p>` },
+{ id: "ek.ozellik", ad: "Bulutun temel özellikleri", html: `
+<p>1.1.3'teki liste dokuz maddedir: <mark>kişiselleştirme</mark>, <mark>paylaşım ve iş birliği</mark>, ayarlanabilir kapasite, <mark>erişim kolaylığı</mark>, <mark>düşük maliyet</mark>, esneklik ve verimlilik, <mark>esnek ödeme</mark>, güvenlik, çevre dostu olması.</p>
+<dl>
+<dt>Esneklik</dt><dd>Kapasiteyi talebe göre hızla artırıp azaltırsın.</dd>
+<dt>Esnek ödeme</dt><dd>Baştan sunucuya yatırım yapmazsın, <b>yalnızca kullandığın kadar</b> ödersin.</dd>
+</dl>
+<p class="ornek">Muhasebe programı ayın üç haftası boş, son haftası dolu olsun. Kendi sunucunu alsan en yoğun haftaya göre alırsın ve üç hafta boş durur. Bulutta son hafta büyütür, sonra küçültürsün. Bu esnekliktir.</p>
+<p class="sinav">"<b>Esnek olmayan</b> ödeme" 2023'te hem vizede hem finalde yanlış seçenek olarak soruldu. Araya giren "olmayan" kelimesini kaçırma.</p>` },
+{ id: "ek.bilesen", ad: "Bulutun üç bileşeni: kim kimdir?", html: `
+<dl>
+<dt>Tüketici</dt><dd>Hizmeti kullanan kişi ya da kurum.</dd>
+<dt>Servis sağlayıcı</dt><dd>Bulut hizmetlerini <mark>işletmelere ve bireylere sunan şirket</mark>. Hizmeti kurar ve ulaştırır.</dd>
+<dt>Servis geliştirici</dt><dd>Sağlayıcının temel servislerini alıp yeni uygulama ya da servis yapan.</dd>
+</dl>
+<p class="ornek">AVM yönetimi sağlayıcı, orada dükkân açan geliştirici, alışverişe gelen tüketicidir.</p>
+<p class="sinav">Vizede araya uydurma isimler konuyor: servis yayan, veri madencisi, sistem analisti. Yalnızca bu üçü bileşendir.</p>` },
+{ id: "ek.gelisim", ad: "Buluta nasıl gelindi?", html: `
+<ol><li><mark>Ana bilgisayar</mark> (1960 ve 1970'ler)</li><li><mark>Kişisel bilgisayar</mark> (1980'ler)</li><li><mark>Bilgisayar ağları</mark> (1990'lar)</li><li><mark>İnternet</mark> (1990'ların sonu)</li><li>Dağıtımlı bilişim (2000'ler)</li><li>Bulut bilişim</li></ol>
+<p>Tarih şemasında bilmen gerekenler: <b>1969 ARPANET</b>, internetin temeli. <b>1997</b> "cloud computing" teriminin tanımı. <b>2006</b> Amazon'un EC2 ve S3 hizmetleri. Ders notu ilk gerçek bulut hizmeti olarak <b>Amazon S3</b>'ü verir.</p>
+<p class="ornek">Önce tek büyük makine, sonra herkese bir makine, sonra makineleri kabloyla bağlamak, sonra bütün dünyayı bağlamak.</p>
+<p class="sinav">Sıralama sorusu 2023 ve 2024 vizesinde çıktı, ama maddelerin numaraları değişti. Rakam dizisini değil sırayı öğren.</p>` },
+{ id: "ek.hizmet", ad: "SaaS, PaaS, IaaS: hangi yetki sende?", html: `
+<p>2.3'teki şemaya göre senin yönettiğin kısımlar:</p>
+<div class="tablo"><table><thead><tr><th>Model</th><th>Sen yönetirsin</th></tr></thead><tbody>
+<tr><td>IaaS</td><td>Uygulamalar, veri, çalışma zamanı, ara yazılım, işletim sistemi</td></tr>
+<tr><td>PaaS</td><td>Uygulamalar ve veri</td></tr>
+<tr><td>SaaS</td><td><mark>Hiçbiri</mark>, tamamını sağlayıcı yönetir</td></tr>
+</tbody></table></div>
+<p>SaaS'ın avantajı da buradan gelir: satın alma, yükleme, <b>güncelleme</b> ve bakım sağlayıcıdadır. Tarayıcıdan, her cihazdan girersin ve kullandığın kadar ödersin.</p>
+<p class="sinav">2024 vizesinde "SaaS'ta hangi yetkiler vardır?" sorusunun cevabı <b>yok</b> idi. 2025 vizesinin 3. sorusu da aynıydı ama bu kez şıklarda "yok" bulunmuyordu ve hiçbir şık bu şemaya tam uymuyor. Doğru cevabından emin olamadığım için o soruyu çözme bölümüne koymadım.</p>` },
+{ id: "ek.depolama", ad: "Veriler nerede durur?", html: `
+<p>Bulutta veri senin cihazında değil, <mark>internete bağlı uzak sunucularda</mark> durur. İstediğin cihazdan girip ulaşırsın.</p>
+<dl>
+<dt>Yüksek kullanılabilirlik</dt><dd>Hizmetin hep açık kalması. Bunun için veri <mark>dağınık veri merkezlerinde</mark> tutulur. Biri çökse diğeri çalışır.</dd>
+<dt>Bulut depolama örnekleri</dt><dd>Dropbox, Google Drive, iCloud, OneDrive (eski adı SkyDrive), Yandex.Disk.</dd>
+</dl>
+<p class="ornek">Ödevinin bir kopyasını evde, birini okulda, birini arkadaşında tutmak gibi. Birine bir şey olsa ödevin durur.</p>
+<p class="sinav">Bulut depolama listesine <b>QEMU</b> karıştırıldı. O depolama değil, sanal makine yazılımıdır.</p>` },
+{ id: "ek.sanallastirma", ad: "Sanallaştırma: hipervizör, proses ve sınıflar", html: `
+<p>Sanallaştırma, tek fiziksel bilgisayarı birden çok bilgisayar gibi kullanmaktır. Donanımı sanal makinelere paylaştıran ve onları yöneten yazılım <mark>hipervizördür</mark>.</p>
+<dl>
+<dt>Sistem sanal makinesi</dt><dd>Kendi işletim sistemi olan tam bir sanal bilgisayar. Örnek: VMware.</dd>
+<dt>Proses sanal makinesi</dt><dd>Yalnızca tek bir programı çalıştırır. Örnek: <mark>Java (JVM) ve .NET (CLR)</mark>. Amacı "bir kez yaz, her yerde çalıştır".</dd>
+</dl>
+<h4>Dört sanallaştırma sınıfı</h4>
+<p><mark>Donanım, uygulama, masaüstü, oturum.</mark> Baş harfleri: DUMO.</p>
+<h4>Faydası</h4>
+<p>Sunucu verimli kullanılır, maliyet düşer ve <b>test ya da geliştirme için gerektiğinde hızla yeni sunucu oluşturulur</b>.</p>
+<p class="sinav">2025 vizesinde sınıf olmayan soruldu, cevap <b>işletim sistemi sanallaştırma</b>. Notun başka yerinde adı geçse de dört sınıflık listede yok.</p>` },
+{ id: "ek.veri", ad: "Büyük veri: 5V ve veri türleri", html: `
+<p>Büyük verinin beş bileşeni: <mark>çeşitlilik, hız, hacim, gerçeklik, değer</mark>. İlk üçü 3V, tamamı 5V diye geçer. Gerçeklik, verinin ne kadar doğru ve güvenilir olduğudur.</p>
+<dl>
+<dt>Yapısal veri</dt><dd>Satırı sütunu belli, veritabanı tablosu gibi.</dd>
+<dt>Yarı yapısal veri</dt><dd>Etiketleri var ama katı düzeni yok: <mark>XML ve JSON</mark>.</dd>
+<dt>Yapısal olmayan veri</dt><dd>Serbest metin, e-posta, resim, ses, video. Büyük verinin çoğu böyledir.</dd>
+</dl>
+<p class="ornek">Doldurulmuş form yapısal, başlıkları olan bir mektup yarı yapısal, çektiğin video yapısal olmayan veridir.</p>
+<p class="sinav">5V'ye <b>masraf</b> karıştırıldı. Büyük verinin "düşük ve sabit hızla üretildiği" de yanlış ifade olarak soruldu.</p>` },
+{ id: "ek.yonetim", ad: "Platform seçimi ve veri yönetiminin aşamaları", html: `
+<h4>Platform seçerken (4.1.2)</h4>
+<p>Sağlayıcı güvenilir mi, <b>teknolojisi ihtiyacını karşılıyor mu</b>, faturası açık mı, güvenliği ciddiye alıyor mu, <b>hizmet düzeyi sözleşmede yazıyor mu</b>? Yalnızca sunucu sayısına bakılmaz.</p>
+<h4>Veri yönetiminin yedi aşaması (4.3.3)</h4>
+<p><mark>Güvenlik, şifreleme, sıkıştırma, depolama, yedekleme, hareket, analiz.</mark></p>
+<p class="ornek">Eşya taşımak gibi: kilitle, kutula, sıkıştır, depoya koy, yedeğini al, taşı, sonra ne varmış diye bak.</p>
+<p class="sinav">2025 vizesinde listeye <b>veri güçlendirme</b> eklendi. Öyle bir aşama yok.</p>` }
   ]
 });

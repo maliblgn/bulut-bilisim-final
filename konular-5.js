@@ -84,7 +84,7 @@ window.KONULAR.push({
 <dt>Verinin kullanılması</dt><dd>Asgari kurallar: erişim kontrolü, kullanıcı doğrulaması, erişim kaydı (log), fiziksel güvenlik.</dd>
 <dt>Verinin aktarımı</dt><dd>Yolda giderken kriptolu (şifreli) iletişim kullan.</dd>
 </dl>
-<p class="sinav">"Veri temizleme" iki yerde geçer. Burada bir <b>korunma işlemi</b>dir. 5.2'de ise eksik silinen verinin geri getirilmesine dayanan bir <b>saldırı</b>dır. Çıkmış soruda saldırı olarak soruldu.</p>` },
+<p class="sinav">"Veri temizleme" iki yerde geçer. Burada bir <b>korunma işlemi</b>dir. 5.2'de ise eksik silinen verinin geri getirilmesine dayanan bir <b>saldırı</b>dır. 2022 ve 2023 finallerinde saldırı olarak soruldu. 2023'te ayrıca değer yoğunluğu, veri izolasyonu ve veri temizlemenin <b>üçünde de</b> sorun çıkabileceği soruldu.</p>` },
 { id: "5.1.7", ad: "Kullanılabilirlik", html: `
 <p>Tanım: <mark>Bir kuruluşun kaynaklarına ne ölçüde erişebildiği ve onları kullanabildiği.</mark> Kısacası: "İhtiyacım olduğunda sistem açık mı?"</p>
 <dl>
@@ -125,7 +125,8 @@ window.KONULAR.push({
 <dt>Güvenli veri iletimi</dt><dd>Yolda korur: <b>SSL/TLS</b> ve <b>IPsec</b>.</dd>
 <dt>Veri bölümlendirme</dt><dd>Her müşteriye ayrı sanal konteyner.</dd>
 <dt>Kullanıcı erişim kontrolü</dt><dd>Veriyi kim yönetecek, kim ne kadarını görecek?</dd>
-</dl>` },
+</dl>
+<p class="sinav"><b>Geçici kesintiler</b> bir güvenlik katmanı değildir, kullanılabilirlik konusudur. 2022 ve 2023'te "katman olmayan" seçenek olarak soruldu. Ağ güvenliği listesindeki maddeler de ayrıca soruldu.</p>` },
 { id: "5.2.1a", ad: "Saldırılar: hizmeti çökertenler ve bedava kullananlar", html: `
 <dl>
 <dt>Hizmet hırsızlığı</dt><dd>İşlemci zamanı gibi sayaçları sıfırlayıp <b>az ödeyip çok kullanmak</b>. Taksimetreyle oynamak gibi.</dd>
@@ -178,7 +179,7 @@ window.KONULAR.push({
 { id: "5.2.2b", ad: "Savunma: DoS saldırısını fark etmek ve durdurmak", html: `
 <h4>Fark etmek için 3 yöntem</h4>
 <dl>
-<dt>Eylem belirleme (Activity Profiling)</dt><dd>Ağ paketlerinin <b>başlık</b> bilgisine bakar, normalden fazla hareket var mı diye izler.</dd>
+<dt>Eylem belirleme (Activity Profiling)</dt><dd>Sınavda "etkinlik profili oluşturma" diye geçti. Ağ paketlerinin <b>başlık</b> bilgisine bakar, normalden fazla hareket var mı diye izler.</dd>
 <dt>Değişim noktası belirleme (Changepoint Detection)</dt><dd>Trafik istatistiğinin aniden değiştiği anı bulur. <b>Cusum</b> algoritmasını kullanır.</dd>
 <dt>Dalga tabanlı sinyal analizi (Wavelet)</dt><dd>Trafiği sinyal gibi inceler, tuhaf frekansları arar.</dd>
 </dl>
@@ -190,7 +191,7 @@ window.KONULAR.push({
 <dt>Azaltmak (mitigate)</dt><dd><b>Load balancing</b> yükü dağıtır, <b>throttling</b> gelen trafiği kısar.</dd>
 <dt>Saldırı sonrası adli bilişim</dt><dd>Loglara bakıp kaynağı bulmak.</dd>
 </dl>
-<p class="sinav">Değişim noktası belirleme ve dalga tabanlı sinyal analizi, 2022'de saldırı sorusunun yanlış seçenekleriydi. Bunlar saldırı değil, <b>tespit yöntemidir</b>.</p>` },
+<p class="sinav">Değişim noktası belirleme ve dalga tabanlı sinyal analizi, 2022'de saldırı sorusunun yanlış seçenekleriydi. Bunlar saldırı değil, <b>tespit yöntemidir</b>. 2022 ve 2023'te "belirleme yöntemi olmayan" da soruldu: <b>işleyicileri etkisizleştirmek</b>, çünkü o durdurma yöntemidir.</p>` },
 { id: "5.2.2c", ad: "Savunma: şifreleme ve veri sızıntısı", html: `
 <p>Veri sızıntısına karşı temel fikir: Saldırgan eline bir parça geçirse bile ondan bir şey anlamasın.</p>
 <dl>
@@ -212,6 +213,33 @@ window.KONULAR.push({
 <dt>Botnet'e karşı</dt><dd><b>Snort</b> trafiği inceler ve botneti tespit eder, <b>OpenFlow</b> kuralı kötü trafiği düşürür. Honeypot da kullanılır.</dd>
 <dt>Steganografiye karşı</dt><dd>Steganografi ile <b>filigranı</b> birlikte kullanmak. Görüntü RSA ile şifrelenir.</dd>
 </dl>
-<p class="sinav">Agobot, Mstream ve Trinoo saldırganın aracı. Snort, Mirage, OpenFlow ve OpenStack savunmanın aracı.</p>` }
+<p class="sinav">Agobot, Mstream ve Trinoo saldırganın aracı. Snort, Mirage, OpenFlow ve OpenStack savunmanın aracı.</p>` },
+{ id: "klasik", ad: "Her iki finalde çıkan klasik soru ve örnek cevap", html: `
+<p>2022 ve 2023 finallerinin 26. sorusu <b>aynıydı</b>. 2022'de 35, 2023'te 30 puandı: "Bulut sistemlerine yönelik saldırı ve savunma yöntemlerinin tamamı hakkında bilgi veriniz." İki yılda da ödev yapanlar bu soruyu cevaplamak yerine ödevinin adını yazdı.</p>
+<p class="sinav">Soru iki şey istiyor: saldırılar <b>ve</b> savunmalar. İkisini ayrı başlıklarda yaz. 2022 kâğıdının fotoğrafındaki cevapta özellik tabanlı şifreleme ve dalga tabanlı sinyal analizi saldırıların arasına yazılmış, oysa ikisi de savunma tarafındadır.</p>
+<h4>Örnek cevap: saldırılar</h4>
+<p>Bulut; kaynakları paylaştırdığı, çok kiracılı olduğu ve internetten erişildiği için saldırıya açıktır. Saldırılar dört grupta toplanabilir.</p>
+<ol>
+<li><b>Hizmeti hedef alanlar.</b> DoS ve DDoS, çok sayıda bilgisayardan istek göndererek sunucuyu cevap veremez hale getirir. HTTP-DoS ve XML-DoS türleri vardır. İstekleri çoğunlukla botnet denen zombi bilgisayarlar gönderir. Hizmet hırsızlığında saldırgan az ödeyip çok kullanır.</li>
+<li><b>Veriyi hedef alanlar.</b> Veri temizlemede tam silinmemiş veri geri kazanılır. Veri manipülasyonunda sunucuya giden veri değiştirilir. Veri sızıntısında veri izinsiz kişilerin eline geçer. Kötücül yazılım enjeksiyonunda buluta sahte bir hizmet ya da sanal makine eklenir.</li>
+<li><b>Sanal makineyi hedef alanlar.</b> VM kaçışında hipervizörün kontrolünden çıkılır, VM atlamada başka bir VM'e girilir, yan kanalda komşu VM'den bilgi sızdırılır. Güvensiz VM göçü, VM geri alma, kötücül VM oluşturma, sanal ağların kandırılması ve hedeflenmiş paylaşılan hafıza da bu gruptadır.</li>
+<li><b>Aldatmaya dayananlar.</b> Kimlik avı kullanıcının bilgilerini kandırarak alır. Sesli steganografi zararlı kodu ses dosyasına gizler.</li>
+</ol>
+<h4>Örnek cevap: savunmalar</h4>
+<div class="tablo"><table><thead><tr><th>Neye karşı?</th><th>Nasıl korunulur?</th></tr></thead><tbody>
+<tr><td>Hesap ve hizmet hırsızlığı</td><td>Çok faktörlü kimlik doğrulama, kimlik ve erişim yönetimi, dinamik kimlik bilgileri, tek kullanımlık şifre</td></tr>
+<tr><td>DoS ve DDoS</td><td><b>Belirleme:</b> eylem belirleme, değişim noktası, dalga tabanlı sinyal analizi. <b>Durdurma:</b> işleyicileri etkisizleştirme, honeypot ile saptırma, yük dengeleme ve daraltma</td></tr>
+<tr><td>Veri manipülasyonu</td><td>Web uygulama tarayıcıları, şifrelemeye dayalı erişim kontrolü</td></tr>
+<tr><td>Veri sızıntısı</td><td>Veriyi bölüp dağıtma, sayısal imza, homomorfik şifreleme, vekil yeniden şifreleme, özellik tabanlı şifreleme</td></tr>
+<tr><td>Kötücül kod enjeksiyonu</td><td>İmajın hash değerini karşılaştırma, FAT tablosu</td></tr>
+<tr><td>Yan kanal</td><td>OpenStack ile hedefi gizleme, donanım ve hipervizör tabanlı izolasyon</td></tr>
+<tr><td>Sanal ağ kandırma</td><td>Yönlendirme, güvenlik duvarı ve paylaşımlı ağ katmanları, güvenilir sanal alanlar (TVD)</td></tr>
+<tr><td>Kimlik avı</td><td>Federe kimlik yönetimi, iki faktörlü doğrulama</td></tr>
+<tr><td>Kötücül VM oluşturma</td><td>Mirage, clustering</td></tr>
+<tr><td>Botnet</td><td>Snort, OpenFlow, honeypot</td></tr>
+<tr><td>Steganografi</td><td>Filigranla birlikte kullanma</td></tr>
+</tbody></table></div>
+<p class="ornek">Ezberlemek için dört hedefi aklında tut: <b>hizmet, veri, sanal makine, insan</b>. Kâğıda önce bu dördünü yaz, altlarını doldur, sonra her birinin savunmasına geç.</p>
+<p>Bu cevap 5.2'deki başlıklardan hazırlandı, hocanın verdiği resmi bir cevap değildir.</p>` }
   ]
 });

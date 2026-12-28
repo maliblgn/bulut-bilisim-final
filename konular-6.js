@@ -52,20 +52,20 @@ window.KONULAR.push({
 <p class="sinav">Her iki yılda da "hangisi organizasyonlardan değildir" soruldu. Sahte seçenek bir "Yüksek Kurul"du. Beşliyi ezberle, listede olmayanı işaretle.</p>` },
 { id: "6.2b", ad: "Yayımlama modelleri: bulut kimin?", html: `
 <dl>
-<dt>Genel bulut</dt><dd>Herkese açık. Kaynaklar sağlayıcıda durur, <b>sen veri merkezi kurmazsın</b>.</dd>
+<dt>Genel bulut</dt><dd>Herkese açık. Kaynaklar sağlayıcıda durur, <b>sen veri merkezi kurmazsın</b>. Verin diğer müşterilerden gizlidir ama <mark>hizmet ve donanım müşteriler arasında ortak kullanılır</mark>. Fiyat ölçülüdür: kullandığın kadar ödersin. Diğer adı kamuya açık bulut.</dd>
 <dt>Özel bulut</dt><dd>Tek kuruluş için. Tam kontrol sende. Kendi veri merkezinde de dışarıda da barındırılabilir.</dd>
 <dt>Topluluk bulutu</dt><dd><mark>Aynı gizlilik gereksinimlerine sahip birden çok kuruluş</mark> ortak işletir. Genel ile özelin arasında, yapısı özele benzer.</dd>
-<dt>Hibrit bulut</dt><dd>Genel ve özelin birlikte kullanılması. Daha karmaşık.</dd>
+<dt>Hibrit bulut</dt><dd>Genel ve özelin birlikte kullanılması. Kritik iş özel bulutta kalır, ani talep artışı genel buluttan karşılanır. Daha karmaşık.</dd>
 </dl>
 <p class="ornek">Genel bulut otobüs, özel bulut kendi araban, topluluk bulutu aynı okula giden velilerin ortak servisi, hibrit ise bazen araba bazen otobüs.</p>
 <div data-sema="modeller"></div>
 <p>Modelin kendisi bir güvenlik seviyesi garanti etmez. Seviyeyi poliçe, kontroller ve yönetim belirler.</p>
-<p class="sinav">"Artık veri merkezine ihtiyaç duymuyor" diyorsa cevap <b>genel bulut</b>. Özel ve hibrit bulutta bir veri merkezi hâlâ gerekebilir.</p>` },
+<p class="sinav">"Artık veri merkezine ihtiyaç duymuyor" diyorsa cevap <b>genel bulut</b>. Özel ve hibrit bulutta bir veri merkezi hâlâ gerekebilir. "Veriler gizli ama donanım ortak" diyorsa cevap yine <b>genel bulut</b>. Vizelerde uydurma model eklenip soruldu: <b>şirket bulut</b> ve <b>fiziksel bulut</b> diye bir model yok.</p>` },
 { id: "6.2c", ad: "Hizmet modelleri: SaaS, PaaS, IaaS", html: `
 <div class="tablo"><table><thead><tr><th>Model</th><th>Ne alırsın?</th><th>Güvenlik kimde?</th></tr></thead><tbody>
 <tr><td>SaaS (yazılım)</td><td>Hazır uygulama. Gmail gibi, aç ve kullan.</td><td>Büyük oranda sağlayıcıda</td></tr>
 <tr><td>PaaS (platform)</td><td>Uygulama geliştirip yayınlayacağın hazır ortam.</td><td>Bir bölümü sağlayıcıda, bir bölümü müşteride</td></tr>
-<tr><td>IaaS (altyapı)</td><td>Sunucu, ağ, depolama. Gerisi sende.</td><td>Temel ekipman dışında müşteride</td></tr>
+<tr><td>IaaS (altyapı)</td><td>İşlemci, depolama, ağ. İşletim sistemini ve uygulamaları sen kurarsın.</td><td>Temel ekipman dışında müşteride</td></tr>
 </tbody></table></div>
 <div data-sema="yigin"></div>
 <p class="ornek">SaaS lokantada yemek, PaaS malzemesi ve ocağı hazır kiralık mutfak, IaaS ise boş dükkân. Aşağı indikçe özgürlüğün de işin de artar.</p>
