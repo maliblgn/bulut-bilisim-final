@@ -75,7 +75,8 @@
   function menu(etkin) {
     const m = [
       ...["5", "6", "7"].map(n => [`#/konu/${n}`, `${n}. bölüm`, "konu" + n]),
-      ["#/konu/ek", "Ek konular", "konuek"],
+      ["#/konu/ek", 'Ek<span class="uzun">&nbsp;konular</span>', "konuek"],
+      ["#/ozet/5", "Özet", "ozet"],
       ["#/coz/cikmis/1", "Soru çöz", "coz"]
     ];
     $("#menu").innerHTML = m.map(([h, ad, k]) => `<a href="${h}"${k === etkin ? ' aria-current="page"' : ""}>${ad}</a>`).join("");
@@ -173,6 +174,9 @@
       ${b.parcalar.map(p => `<section class="parca" data-parca="${p.id}"><div class="anlatim"><h2>${numara(p.id)}${p.ad}</h2>${p.html}</div>${soruBaglantilari(p.id)}</section>`).join("")}
       <div class="sayfa-son"><a class="dugme" href="#/coz/${b.no === "ek" ? "cikmis" : b.no}/1">${b.no === "ek" ? "Çıkmış soruları çöz" : b.no + ". bölüm sorularını çöz"}</a>${[-1, 1].map(y => { const k = KONULAR[KONULAR.indexOf(b) + y]; return k ? `<a class="dugme ikincil" href="#/konu/${k.no}">${y < 0 ? ikon("sol") : ""}${k.no === "ek" ? "Ek konular" : k.no + ". bölümü oku"}${y > 0 ? ikon("sag") : ""}</a>` : ""; }).join("")}</div></article></div>`;
     semalariKur(ana);
+    parcalariIzle(parcaId);
+  }
+  function parcalariIzle(parcaId) {
     izleyici = new IntersectionObserver(g => g.forEach(e => {
       if (!e.isIntersecting) return;
       ana.querySelectorAll(".icindekiler a").forEach(a => a.classList.toggle("burada", a.dataset.id === e.target.dataset.parca));
@@ -180,6 +184,28 @@
     ana.querySelectorAll(".parca").forEach(p => izleyici.observe(p));
     const hedef = parcaId && ana.querySelector(`[data-parca="${CSS.escape(parcaId)}"]`);
     if (hedef) hedef.scrollIntoView(); else scrollTo(0, 0);
+  }
+
+  function ozetSayfasi(no, parcaId) {
+    const b = KONULAR.find(k => k.no === no) || KONULAR[0];
+    const oz = window.OZETLER[b.no];
+    const kisa = k => k.no === "ek" ? "Ek" : k.no + ". bölüm";
+    const parcalar = [...oz.parcalar, {
+      id: "son", ad: "Sınavdan önce son bakış", konular: [],
+      html: `<div class="tablo son-bakis"><table><thead><tr><th>Soruda bunu görürsen</th><th>Aklına bu gelsin</th></tr></thead><tbody>${oz.son.map(([ipucu, cevap]) => `<tr><td>${ipucu}</td><td>${cevap}</td></tr>`).join("")}</tbody></table></div>`
+    }];
+    const kelime = parcalar.map(p => p.html).join(" ").replace(/<[^>]+>/g, " ").trim().split(/\s+/).length;
+    const genis = matchMedia("(min-width: 1101px)").matches;
+    menu("ozet");
+    document.title = `${b.no === "ek" ? "Özet" : b.no + ". bölüm özeti"}, ${b.ad} | Bulut Bilişim`;
+    ana.innerHTML = `<div class="ders ozet">
+      <details class="icindekiler"${genis ? " open" : ""}><summary>Bu özetin başlıkları</summary><nav aria-label="Özet içindekiler"><ol>${parcalar.map(p => `<li><a href="#/ozet/${b.no}/${p.id}" data-id="${p.id}">${p.ad}</a></li>`).join("")}</ol></nav></details>
+      <article class="ders-govde"><header><nav class="setler" aria-label="Özeti okunacak bölüm">${KONULAR.map(k => `<a href="#/ozet/${k.no}"${k === b ? ' aria-current="page"' : ""}>${kisa(k)}</a>`).join("")}</nav>
+        <h1>${b.no === "ek" ? "Özet: " : b.no + ". bölüm özeti: "}${b.ad}</h1><p>${oz.giris}</p><p class="olcu">Okuması yaklaşık ${Math.max(1, Math.round(kelime / 180))} dakika.</p></header>
+      ${parcalar.map(p => `<section class="parca" data-parca="${p.id}"><div class="anlatim"><h2>${p.ad}</h2>${p.html}</div>${p.konular.length ? `<div class="ayrinti"><b>Ayrıntılı anlatım</b>${p.konular.map(id => { const k = konuBul(id); return `<a href="#/konu/${k.bolum.no}/${id}">${k.parca.ad}</a>`; }).join("")}</div>` : ""}</section>`).join("")}
+      <div class="sayfa-son"><a class="dugme" href="#/coz/${b.no === "ek" ? "cikmis" : b.no}/1">${b.no === "ek" ? "Çıkmış soruları çöz" : b.no + ". bölüm sorularını çöz"}</a><a class="dugme ikincil" href="#/konu/${b.no}">Ayrıntılı anlatımı oku</a></div></article></div>`;
+    semalariKur(ana);
+    parcalariIzle(parcaId);
   }
 
   let acik = null;
@@ -256,6 +282,7 @@
     if (izleyici) { izleyici.disconnect(); izleyici = null; }
     const [, sayfa, a, b] = decodeURIComponent(location.hash).split("/");
     if (sayfa === "konu") konuSayfasi(a, b);
+    else if (sayfa === "ozet") ozetSayfasi(a, b);
     else if (sayfa === "coz") cozSayfasi(a, b);
     else if (sayfa === "sonuc") sonucSayfasi(a);
     else { anaSayfa(); scrollTo(0, 0); }

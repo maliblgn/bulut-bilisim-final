@@ -191,6 +191,16 @@ li:nth-child(odd) > .satir { background: var(--form-acik); }
 .cubuk > div { display: grid; grid-template-columns: minmax(0, 190px) 1fr 46px; gap: 12px; align-items: center; margin: 8px 0; font-size: 17px; line-height: 1.3; }
 .cubuk i { height: 16px; background: linear-gradient(var(--form) 0 0) 0 / calc(var(--o) * 1%) 100% no-repeat var(--form-acik); }
 
+/* summaries */
+.ozet .setler { width: fit-content; margin-bottom: 30px; }
+.ozet .olcu { font-size: 16px !important; color: var(--soluk); margin-top: 10px !important; }
+.ayrinti { margin-top: 22px; display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; font-size: 16px; }
+.ayrinti b { flex-basis: 100%; font-weight: 600; }
+.ayrinti a { display: flex; align-items: center; min-height: 44px; }
+.son-bakis td { width: 50%; }
+.son-bakis td:last-child { font-weight: 700; }
+.son-bakis tbody td:first-child { font-weight: 400; }
+
 /* diagrams */
 .anlatim .sema { margin: 24px 0; padding: 20px 22px 22px; border-radius: 10px; background: var(--form-acik); max-width: 690px; font-size: 16px; line-height: 1.4; }
 .sema figcaption { font: 600 20px/1.25 var(--baslik); margin-bottom: 14px; }
@@ -345,6 +355,7 @@ li:nth-child(odd) > .satir { background: var(--form-acik); }
   .serit li { flex: none; }
 }
 @media (max-width: 860px) {
+  .uzun { display: none; }
   .acilis .ic, .bitis .ic { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .acilis-soz { padding: 44px 0 0; }
   .bitis .ic { gap: 32px; padding-top: 44px; padding-bottom: 44px; }
@@ -368,6 +379,7 @@ li:nth-child(odd) > .satir { background: var(--form-acik); }
   .marka { flex: 1; height: 52px; } .tema { height: 44px; }
   .ust nav { order: 3; flex: 1 0 100%; height: 46px; margin-left: -12px; justify-content: space-between; overflow-x: auto; scrollbar-width: none; }
   .ust nav a { padding: 0 7px; font-size: 15.5px; }
+  .ozet .setler { width: 100%; }
   .ic, .coz, .ders { padding-left: 16px; padding-right: 16px; }
   .acilis p { font-size: 19px; }
   .acilis .dugme { width: 100%; }
@@ -416,4 +428,7 @@ li:nth-child(odd) > .satir { background: var(--form-acik); }
   .parca h2, .parca h4 { break-after: avoid; }
   .sema, .ornek, .sinav, dt { break-inside: avoid; }
   * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
+@media (max-width: 380px) {
+  .ust nav a { padding: 0 3px; font-size: 15px; }
 }
