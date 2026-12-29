@@ -310,6 +310,7 @@ li:nth-child(odd) > .satir { background: var(--form-acik); }
 .konu-yani .anlatim h2 { font-size: 28px; }
 .soru { grid-area: soru; background: var(--kagit); border: 2px solid var(--form-yazi); border-radius: 6px; padding: 28px 32px 26px; }
 .soru-kaynak { margin: 0 0 14px; color: var(--soluk); font-size: 16px; line-height: 1.4; }
+.tekrar-cikan { display: block; width: fit-content; margin: 6px 0 4px; padding: 3px 10px; border-radius: 4px; background: var(--form-acik); color: var(--form-yazi); }
 .soru h2 { font: 600 22px/1.42 var(--govde); text-wrap: pretty; margin-bottom: 20px; }
 .secenekler { display: grid; gap: 6px; }
 .secenek { --cap: 34px; display: flex; align-items: center; gap: 14px; width: 100%; min-height: 54px; text-align: left; background: none; border: 0; border-radius: 8px; padding: 9px 12px; line-height: 1.38; transition: background .15s; }

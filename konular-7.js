@@ -39,7 +39,7 @@ window.KONULAR.push({
 </dl>
 <h4>Ekonomik faydalar</h4>
 <ul>
-<li><b>Maliyet düşürme:</b> kullandığın kadar ödersin</li>
+<li><b>Maliyet düşürme:</b> kullandığın kadar ödersin, baştan sunucu almadığın için <mark>başlangıç maliyeti düşüktür</mark></li>
 <li><b>Esneklik ve ölçeklenebilirlik:</b> iş azalırsa az ödersin</li>
 <li><b>En son teknolojiye eşit erişim:</b> küçük firma da büyüğün teknolojisini kullanır</li>
 <li><b>Yeni sürüme erişim:</b> güncelleme için ayrıca ödeme yok</li>
@@ -66,7 +66,7 @@ window.KONULAR.push({
 <li>2018 BSA karnesinde Türkiye 24 ülke arasında <b>16.</b> İlk sıra Almanya'nın.</li>
 <li>Türkiye BT'de en çok <b>donanıma</b> harcıyor.</li>
 </ul>
-<p class="sinav">2022'de "en yaygın kullanılan bulut servisi" soruldu ve seçeneklerde e-posta yoktu. 8.1'deki sıralamaya göre cevap <b>veri yedekleme</b>.</p>` },
+<p class="sinav">2022'de "en yaygın kullanılan bulut servisi" soruldu ve seçeneklerde e-posta yoktu. 8.1'deki sıralamaya göre cevap <b>veri yedekleme</b>. 2024'te çekinme nedenleri soruldu, listedeki <b>üçü de</b> doğruydu.</p>` },
 { id: "7.2a", ad: "Maliyet, bütçe, gelir tablosu", html: `
 <p>Dört tanım birbirine karışır. Anahtar kelimelerini tut:</p>
 <dl>
@@ -97,7 +97,7 @@ window.KONULAR.push({
 <p>Sağlayıcı "yarın kaç müşterim olur?" diye tahmin yapmak zorunda. İki yol var:</p>
 <dl>
 <dt>Nitel yöntemler (görüşe dayanır)</dt><dd><b>Sezgisel yaklaşım, Delphi, çapraz etki.</b></dd>
-<dt>Nicel yöntemler (sayıya dayanır)</dt><dd><b>Zaman serisi analizleri</b> (eğilim analizi, klasik ayrıştırma) ve <b>nedensel modeller</b> (regresyon, ekonometrik modeller).</dd>
+<dt>Nicel yöntemler (sayıya dayanır)</dt><dd><b>Zaman serisi analizleri</b> (eğilim analizi, klasik ayrıştırma): <mark>geçmiş veriye bakıp gelecekteki eğilimi tahmin eder</mark>. İkincisi <b>nedensel modeller</b> (regresyon, ekonometrik modeller).</dd>
 </dl>
 <p class="ornek">Nitel "bilen birine sormak", nicel "eski verilere bakıp hesaplamak". Nicelin içinde "miktar" var, oradan hatırla.</p>
 <p><b>Delphi yöntemi:</b> uzman görüşüne dayanan yöntem.</p>
@@ -194,7 +194,7 @@ window.KONULAR.push({
 <dt>Esnek ödeme</dt><dd>Baştan sunucuya yatırım yapmazsın, <b>yalnızca kullandığın kadar</b> ödersin.</dd>
 </dl>
 <p class="ornek">Muhasebe programı ayın üç haftası boş, son haftası dolu olsun. Kendi sunucunu alsan en yoğun haftaya göre alırsın ve üç hafta boş durur. Bulutta son hafta büyütür, sonra küçültürsün. Bu esnekliktir.</p>
-<p class="sinav">"<b>Esnek olmayan</b> ödeme" 2023'te hem vizede hem finalde yanlış seçenek olarak soruldu. Araya giren "olmayan" kelimesini kaçırma.</p>` },
+<p class="sinav">"<b>Esnek olmayan</b> ödeme" 2023'te hem vizede hem finalde yanlış seçenek olarak soruldu. Araya giren "olmayan" kelimesini kaçırma. Muhasebe programı sorusu 2023 ve 2024 finallerinde aynen çıktı, cevap <b>esneklik</b>.</p>` },
 { id: "ek.bilesen", ad: "Bulutun üç bileşeni: kim kimdir?", html: `
 <dl>
 <dt>Tüketici</dt><dd>Hizmeti kullanan kişi ya da kurum.</dd>
@@ -221,6 +221,7 @@ window.KONULAR.push({
 <p>Bulutta veri senin cihazında değil, <mark>internete bağlı uzak sunucularda</mark> durur. İstediğin cihazdan girip ulaşırsın.</p>
 <dl>
 <dt>Yüksek kullanılabilirlik</dt><dd>Hizmetin hep açık kalması. Bunun için veri <mark>dağınık veri merkezlerinde</mark> tutulur. Biri çökse diğeri çalışır.</dd>
+<dt>Veri çoğaltma</dt><dd>Verinin kopyasının başka merkezlerde de durması. Bir yerde elektrik kesilse hizmet dünyanın başka bir yerinden sürer.</dd>
 <dt>Bulut depolama örnekleri</dt><dd>Dropbox, Google Drive, iCloud, OneDrive (eski adı SkyDrive), Yandex.Disk.</dd>
 </dl>
 <p class="ornek">Ödevinin bir kopyasını evde, birini okulda, birini arkadaşında tutmak gibi. Birine bir şey olsa ödevin durur.</p>
@@ -244,7 +245,7 @@ window.KONULAR.push({
 <dt>Yapısal olmayan veri</dt><dd>Serbest metin, e-posta, resim, ses, video. Büyük verinin çoğu böyledir.</dd>
 </dl>
 <p class="ornek">Doldurulmuş form yapısal, başlıkları olan bir mektup yarı yapısal, çektiğin video yapısal olmayan veridir.</p>
-<p class="sinav">5V'ye <b>masraf</b> karıştırıldı. Büyük verinin "düşük ve sabit hızla üretildiği" de yanlış ifade olarak soruldu.</p>` },
+<p class="sinav">5V'ye <b>masraf</b> karıştırıldı. Büyük verinin "düşük ve sabit hızla üretildiği" de yanlış ifade olarak soruldu. XML'in türü iki yılda soruldu, 2024 finali ve 2025 vizesi: <b>yarı yapısal</b>.</p>` },
 { id: "ek.yonetim", ad: "Platform seçimi ve veri yönetiminin aşamaları", html: `
 <h4>Platform seçerken (4.1.2)</h4>
 <p>Sağlayıcı güvenilir mi, <b>teknolojisi ihtiyacını karşılıyor mu</b>, faturası açık mı, güvenliği ciddiye alıyor mu, <b>hizmet düzeyi sözleşmede yazıyor mu</b>? Yalnızca sunucu sayısına bakılmaz.</p>

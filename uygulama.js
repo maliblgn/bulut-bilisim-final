@@ -26,6 +26,17 @@
   // The site prepares for the final, so the guided order leaves midterm questions to the end.
   const SIRA = [...SETLER.filter(s => s.id !== "vize"), SETLER.find(s => s.id === "vize")];
   const sinavli = (metin, sinav) => metin.replace(/(\d{4}) \//g, `$1 ${sinav} /`);
+  // Every paper a question was printed on, newest first.
+  const sinavlar = (q, set) => [
+    ...q.kaynak.split(" ve ").map(k => sinavli(k, set.sinav)),
+    ...(q.diger ? q.diger.split(" ve ") : [])
+  ].sort((a, b) => parseInt(b, 10) - parseInt(a, 10));
+  function kaynakYaz(q, set) {
+    if (!q.kaynak) return `Örnek alınan çıkmış soru: ${sinavli(q.koken, "final")}`;
+    const s = sinavlar(q, set), yil = new Set(s.map(k => parseInt(k, 10))).size;
+    if (s.length < 2) return `Çıktığı sınav: ${s[0]}`;
+    return `<b class="tekrar-cikan">${yil > 1 ? yil + " farklı yılda soruldu" : "Aynı yıl hem vizede hem finalde soruldu"}</b> ${s.join(", ")}`;
+  }
   const TOPLAM = SETLER.reduce((t, s) => t + s.sorular.length, 0);
 
   let cevaplar = {};
@@ -102,7 +113,7 @@
       <section class="bant acilis"><div class="ic">
         <div class="acilis-soz">
           <h1>Formu doldur, finale hazır ol</h1>
-          <p>${TOPLAM} soru: 35'i finallerde, 43'ü vizelerde çıktı, 60'ı çıkmış sorulara benzetilerek hazırlandı. Her sorunun konu anlatımı aynı ekranda durur.</p>
+          <p>${TOPLAM} soru: 53'ü finallerde, 43'ü vizelerde çıktı, 60'ı çıkmış sorulara benzetilerek hazırlandı. Her sorunun konu anlatımı aynı ekranda durur.</p>
           ${git ? `<a class="dugme" href="#/coz/${git.set.id}/${git.i + 1}">${cozulen ? "Kaldığın yerden devam et" : "Finalde çıkanlardan başla"}${ikon("sag")}</a>`
                 : `<p><b>Formun tamamı dolu.</b> Yanlışlarını aşağıdaki formdan tekrar çözebilirsin.</p>`}
         </div>
@@ -111,7 +122,7 @@
       <section class="ic yollar"><h2>Önce oku, sonra çöz</h2><ul>${KONULAR.filter(k => k.no !== "ek").map(k => {
         const set = SETLER.find(s => s.id === k.no), o = ozet(set), n = o.d + o.x;
         return `<li class="bolum-yolu"><span class="no" aria-hidden="true">${k.no}</span><div><h3><span class="okunan">${k.no}. bölüm: </span>${k.ad}</h3><p>${k.giris}</p><p class="olcu">${k.parcalar.length} konu, ${set.sorular.length} soru${n ? `. ${n} tanesini çözdün, ${o.d} doğru.` : ""}</p></div><div class="git"><a class="dugme ikincil" href="#/konu/${k.no}">Oku<span class="okunan">, ${k.no}. bölüm</span></a><a class="dugme" href="#/coz/${k.no}/1">Çöz<span class="okunan">, ${k.no}. bölüm</span></a></div></li>`;
-      }).join("")}</ul><p class="klasik-yol"><b>2022 ve 2023 finallerinde aynı klasik soru çıktı, 30-35 puan.</b> <a href="#/konu/5/klasik">Soruyu ve örnek cevabı oku</a></p></section>
+      }).join("")}</ul><p class="klasik-yol"><b>2022 ve 2023 finallerinde aynı klasik soru çıktı, 30-35 puan.</b> 2024'te klasik soru yoktu. <a href="#/konu/5/klasik">Soruyu ve örnek cevabı oku</a></p></section>
       <section class="ic tam">
         <div class="tam-ust"><h2>Cevap formun</h2><p>${cozulen ? `${TOPLAM} sorudan ${cozulen} tanesi çözüldü: ${top.d} doğru, ${top.x} yanlış.` : "Çözdükçe dolar. Cevapların bu tarayıcıda saklanır."}</p></div>
         <div class="secici form-sec" role="group" aria-label="Formda gösterilen set">${SETLER.map(s => `<button type="button" data-set="${s.id}" aria-pressed="${s.id === formSet}">${s.kisa}</button>`).join("")}</div>
@@ -226,7 +237,7 @@
       <div class="coz-ust"><h1 class="okunan">${set.ad}, soru ${i + 1}</h1><nav class="setler" aria-label="Soru setleri">${SETLER.map(s => `<a href="#/coz/${s.id}/1"${s === set ? ' aria-current="true"' : ""}>${s.kisa}</a>`).join("")}</nav><ol class="serit" aria-label="Sorular"></ol></div>
       <div class="masa">
         <section class="soru" aria-label="Soru">
-          <p class="soru-kaynak">Soru ${i + 1} / ${set.sorular.length}. ${q.kaynak ? `Çıktığı sınav: ${sinavli(q.kaynak, set.sinav)}` : `Örnek alınan çıkmış soru: ${sinavli(q.koken, "final")}`}</p>
+          <p class="soru-kaynak">Soru ${i + 1} / ${set.sorular.length}. ${kaynakYaz(q, set)}</p>
           <h2>${q.s}</h2>
           <div class="secenekler">${q.o.map((t, n) => `<button class="secenek" type="button" data-n="${n}">${yuvarlak(n)}<span class="t">${t}</span><span class="h"></span></button>`).join("")}</div>
           <div class="sonuc" role="status"></div>

@@ -62,12 +62,12 @@ window.OZETLER = {
 <p><b>DoS'u durdurmak.</b> Bilgisayarların zombiye dönüşmesi önlenir, zombileri yöneten işleyiciler kapatılır. Saldırgan <b>honeypot</b> denen sahte ve zayıf bir sisteme saptırılır. Yük <b>load balancing</b> ile dağıtılır, trafik <b>throttling</b> ile kısılır. Sonrasında loglardan kaynak aranır.</p>
 <p><b>Sızan veriyi işe yaramaz kılmak.</b> Veri anlamsız parçalara bölünüp dağıtılır, sayısal imzayla korunur ya da şifrelenir. Üç özel şifreleme vardır: <mark>homomorfik</mark> şifreleme şifreyi çözmeden işlem yapar, <b>vekil yeniden şifreleme</b> veriyi başka birinin anahtarına çevirir, <b>özellik tabanlı</b> şifrelemede veriyi yalnızca nitelikleri uyan kişi açar.</p>
 <p><b>VM'i ve ağı korumak.</b> İmajın <b>hash</b> değeri saklanır, uymuyorsa biri kurcalamıştır. <b>Mirage</b> imajları yönetip tarar, <b>clustering</b> anormal davranan VM'leri toplu yakalar. <b>OpenStack</b> yan kanala karşı hedefi gizler, <b>TVD</b> sanal ağı sertifika ve VPN ile korur. <b>Snort</b> botneti tespit eder, <b>OpenFlow</b> kötü trafiği düşürür. Steganografiye karşı <b>filigran</b> birlikte kullanılır.</p>
-<p>Saldırı ve savunmaların tamamı, 2022 ve 2023 finallerinde <b>30-35 puanlık klasik soru</b> olarak soruldu. Örnek cevabı aşağıdaki bağlantıda.</p>` }
+<p>Saldırı ve savunmaların tamamı, 2022 ve 2023 finallerinde <b>30-35 puanlık klasik soru</b> olarak soruldu. 2024'te klasik soru yoktu. Örnek cevabı aşağıdaki bağlantıda.</p>` }
   ],
   son: [
 ["Denetleme ve gözetleme", "Veri yönetimi"], ["XML ve takas", "SAML"], ["Parolayı açığa çıkarmadan paylaşma", "OAuth"], ["Yetkiye göre erişim, XML", "XACML"],
 ["Hipervizörün kontrolünden kurtulma", "VM kaçışı"], ["Bir VM'den başka VM'e girme", "VM atlama"], ["Donanımlar arası taşınma", "Güvensiz VM göçü"], ["Anlık görüntüye dönme", "VM geri alma"],
-["Silinen verinin geri getirilmesi", "Veri temizleme saldırısı"], ["Şifreyi çözmeden işlem", "Homomorfik şifreleme"], ["Agobot, Mstream, Trinoo", "DoS saldırı araçları"], ["Snort, Mirage, OpenFlow, OpenStack", "Savunma araçları"], ["Yılda 4,38 saat kesinti", "%99,95 erişilebilirlik"], ["Geçici kesintiler", "Güvenlik katmanı değil"], ["Çok sayıda istemci bilgisayar", "DoS saldırısı"], ["İşleyicileri etkisizleştirmek", "DoS'u durdurma, belirleme değil"]
+["Silinen verinin geri getirilmesi", "Veri temizleme saldırısı"], ["Şifreyi çözmeden işlem", "Homomorfik şifreleme"], ["Agobot, Mstream, Trinoo", "DoS saldırı araçları"], ["Snort, Mirage, OpenFlow, OpenStack", "Savunma araçları"], ["Yılda 4,38 saat kesinti", "%99,95 erişilebilirlik"], ["Geçici kesintiler", "Güvenlik katmanı değil"], ["Çok sayıda istemci bilgisayar", "DoS saldırısı"], ["İşleyicileri etkisizleştirmek", "DoS'u durdurma, belirleme değil"], ["Çok kiracılı ortamda veri izolasyonu", "Şifreleme ve erişim denetimi"], ["Botnet'in amacı", "Sistemin anormal çalışması"], ["Kimlik avına karşı önlem", "İki faktörlü kimlik doğrulama"], ["Kimlik doğrulama mı, yetkilendirme mi önce?", "Önce kimlik doğrulama"]
   ]
 },
 "6": {
@@ -102,8 +102,8 @@ window.OZETLER = {
   ],
   son: [
 ["2, 5, 10, 15 GB", "Dropbox, iCloud, Yandex.Disk, Google Drive"], ["Compute, storage, fabric", "Microsoft Azure"], ["EC2 ve S3", "Amazon Web Services"], ["CRM, Chatter, AppExchange", "Salesforce"], ["VMware, VirtualBox", "Bulut platformu değil, sanallaştırma yazılımı"],
-["Türkiye'de görevli kurum", "TSE (1960, 132 sayılı kanun)"], ["Artık veri merkezine ihtiyaç yok", "Genel bulut"], ["Aynı gizlilik gereksinimi, birden çok kuruluş", "Topluluk bulutu"], ["İçinde sanal makine geçen Azure hizmeti", "IaaS, PaaS değil"], ["Haber vermeden güncellenen sözleşme", "Tartışmaya kapalı sözleşme"],
-["Dava için elektronik bilgi (ESI)", "Elektronik keşif"], ["Mobil bulutun 3 dezavantajı", "Veri güvenliği, performans, bağlantı"], ["Mobil bulutta dikkat edilecek 4 nokta", "Yönetim, altyapı, bütünleştirme, güvenlik"]
+["Türkiye'de görevli kurum", "TSE (1960, 132 sayılı kanun)"], ["Artık veri merkezine ihtiyaç yok", "Genel bulut"], ["Aynı gizlilik gereksinimi, birden çok kuruluş", "Topluluk bulutu"], ["İçinde sanal makine geçen Azure hizmeti", "IaaS, PaaS değil"], ["Cosmos DB, BigQuery", "PaaS"], ["Microsoft 365", "SaaS"], ["Aynı kuruluşun departmanları", "Özel bulut"], ["Haber vermeden güncellenen sözleşme", "Tartışmaya kapalı sözleşme"],
+["Dava için elektronik bilgi (ESI)", "Elektronik keşif"], ["Mobil bulutun 3 dezavantajı", "Veri güvenliği, performans, bağlantı"], ["Mobil bulutta bütünleşik veriler", "Farklı kaynaklardan gelen verinin bir araya gelmesi"], ["Mobil bulutta dikkat edilecek 4 nokta", "Yönetim, altyapı, bütünleştirme, güvenlik"]
   ]
 },
 "7": {
@@ -138,7 +138,7 @@ window.OZETLER = {
   ],
   son: [
 ["Ekonomik etki olmayan seçenek", "Bireysel kullanım"], ["Bulutun 3 ekonomik riski", "İnternete bağımlılık, gizli maliyet, sağlayıcıya bağımlılık"], ["En yaygın servis, seçeneklerde e-posta yok", "Veri yedekleme (8.1)"], ["KOBİ'lerin en çok istediği", "Veri yedekleme"],
-["Geleceğe yol gösteren eylem planı", "Bütçe"], ["Net kâr ya da zararı gösteren", "Gelir tablosu"], ["Katlanılan fedakârlık", "Maliyet"], ["Öngören istatistiksel model", "Maliyet modellemesi"], ["Uzman görüşü", "Delphi, nitel yöntem"], ["Regresyon, eğilim analizi", "Nicel yöntem"],
+["Geleceğe yol gösteren eylem planı", "Bütçe"], ["Net kâr ya da zararı gösteren", "Gelir tablosu"], ["Katlanılan fedakârlık", "Maliyet"], ["Öngören istatistiksel model", "Maliyet modellemesi"], ["Uzman görüşü", "Delphi, nitel yöntem"], ["Regresyon, eğilim analizi", "Nicel yöntem"], ["Zaman serisi analizi", "Geçmiş veriden geleceği tahmin"], ["Buluttan çekinme nedenleri", "Veri güvenliği, gizli maliyet, performans"],
 ["Yatırımın karşılanamayan kısmı", "Fon açığı"], ["Paranın zaman değerini katmayan", "Basit kârlılık oranı, geri ödeme süresi"], ["Sosyal yardım ve yargı projesi", "SOYBİS ve UYAP"], ["5 süreç, sırasıyla", "Başlatma, planlama, yürütme, izleme ve denetleme, kapatma"]
   ]
 },

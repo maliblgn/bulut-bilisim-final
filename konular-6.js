@@ -53,14 +53,14 @@ window.KONULAR.push({
 { id: "6.2b", ad: "Yayımlama modelleri: bulut kimin?", html: `
 <dl>
 <dt>Genel bulut</dt><dd>Herkese açık. Kaynaklar sağlayıcıda durur, <b>sen veri merkezi kurmazsın</b>. Verin diğer müşterilerden gizlidir ama <mark>hizmet ve donanım müşteriler arasında ortak kullanılır</mark>. Fiyat ölçülüdür: kullandığın kadar ödersin. Diğer adı kamuya açık bulut.</dd>
-<dt>Özel bulut</dt><dd>Tek kuruluş için. Tam kontrol sende. Kendi veri merkezinde de dışarıda da barındırılabilir.</dd>
+<dt>Özel bulut</dt><dd>Tek kuruluş için, <b>aynı kuruluşun farklı departmanları</b> paylaşır. Tam kontrol sende. Kendi veri merkezinde de dışarıda da barındırılabilir.</dd>
 <dt>Topluluk bulutu</dt><dd><mark>Aynı gizlilik gereksinimlerine sahip birden çok kuruluş</mark> ortak işletir. Genel ile özelin arasında, yapısı özele benzer.</dd>
 <dt>Hibrit bulut</dt><dd>Genel ve özelin birlikte kullanılması. Kritik iş özel bulutta kalır, ani talep artışı genel buluttan karşılanır. Daha karmaşık.</dd>
 </dl>
 <p class="ornek">Genel bulut otobüs, özel bulut kendi araban, topluluk bulutu aynı okula giden velilerin ortak servisi, hibrit ise bazen araba bazen otobüs.</p>
 <div data-sema="modeller"></div>
 <p>Modelin kendisi bir güvenlik seviyesi garanti etmez. Seviyeyi poliçe, kontroller ve yönetim belirler.</p>
-<p class="sinav">"Artık veri merkezine ihtiyaç duymuyor" diyorsa cevap <b>genel bulut</b>. Özel ve hibrit bulutta bir veri merkezi hâlâ gerekebilir. "Veriler gizli ama donanım ortak" diyorsa cevap yine <b>genel bulut</b>. Vizelerde uydurma model eklenip soruldu: <b>şirket bulut</b> ve <b>fiziksel bulut</b> diye bir model yok.</p>` },
+<p class="sinav">"Artık veri merkezine ihtiyaç duymuyor" diyorsa cevap <b>genel bulut</b>. Özel ve hibrit bulutta bir veri merkezi hâlâ gerekebilir. "Veriler gizli ama donanım ortak" diyorsa cevap yine <b>genel bulut</b>. "Aynı kuruluşun departmanları" diyorsa <b>özel bulut</b> (2024 finali). Vizelerde uydurma model eklenip soruldu: <b>şirket bulut</b> ve <b>fiziksel bulut</b> diye bir model yok.</p>` },
 { id: "6.2c", ad: "Hizmet modelleri: SaaS, PaaS, IaaS", html: `
 <div class="tablo"><table><thead><tr><th>Model</th><th>Ne alırsın?</th><th>Güvenlik kimde?</th></tr></thead><tbody>
 <tr><td>SaaS (yazılım)</td><td>Hazır uygulama. Gmail gibi, aç ve kullan.</td><td>Büyük oranda sağlayıcıda</td></tr>
@@ -69,12 +69,13 @@ window.KONULAR.push({
 </tbody></table></div>
 <div data-sema="yigin"></div>
 <p class="ornek">SaaS lokantada yemek, PaaS malzemesi ve ocağı hazır kiralık mutfak, IaaS ise boş dükkân. Aşağı indikçe özgürlüğün de işin de artar.</p>
-<h4>Azure'dan örnekler</h4>
+<h4>Azure, Microsoft ve Google'dan örnekler</h4>
 <ul>
 <li><b>Azure sanal makineleri</b>: IaaS. İşletim sistemini sen yönetirsin.</li>
-<li><b>Azure Uygulama Hizmeti (App Service)</b>, <b>Azure SQL veritabanı</b>, <b>Azure Cosmos DB</b>: PaaS. Sunucuyla uğraşmazsın.</li>
+<li><b>Azure Uygulama Hizmeti (App Service)</b>, <b>Azure SQL veritabanı</b>, <b>Azure Cosmos DB</b>, <b>Google BigQuery</b>: PaaS. Sunucuyla uğraşmazsın.</li>
+<li><b>Microsoft 365</b>: SaaS. Hazır uygulama, açıp kullanırsın.</li>
 </ul>
-<p class="sinav">"Yalnızca PaaS" isteniyorsa içinde <b>sanal makine</b> geçen her seçeneği ele. Azure örnekleri ders notunda yok, genel bilgi olarak sorulmuş.</p>` },
+<p class="sinav">"Yalnızca PaaS" isteniyorsa içinde <b>sanal makine</b> geçen her seçeneği ele. 2023 finalinde Cosmos DB, 2024 finalinde BigQuery soruldu, ikisinde de cevap <b>PaaS</b>. Bu örnekler ders notunda yok, genel bilgi olarak sorulmuş. "Uygulamamı hemen yayınlayıp çalıştırayım" diyorsa da cevap PaaS.</p>` },
 { id: "6.2d", ad: "Hizmet sözleşmeleri", html: `
 <p>Bütün kurallar birkaç belgeye yazılır: <b>hizmet seviyesi sözleşmesi (HSS / SLA)</b>, gizlilik poliçesi, kabul edilebilir kullanım poliçesi, kullanım kuralları.</p>
 <dl>
@@ -118,19 +119,20 @@ window.KONULAR.push({
 <dl>
 <dt>Esneklik ve hız</dt><dd>Uygulama kurmadan tarayıcıdan bile açılır.</dd>
 <dt>Kaynak paylaşımı</dt><dd>Telefonun gücüyle sınırlı kalmazsın.</dd>
-<dt>Bütünleşik veriler</dt><dd>Verine her yerden ulaşırsın, telefon bozulsa da kaybolmaz.</dd>
+<dt>Bütünleşik veriler</dt><dd><mark>Farklı kaynaklardan gelen veriler bir araya getirilir</mark>. Verine her yerden ulaşırsın, telefon bozulsa da kaybolmaz.</dd>
 <dt>Ekonomi</dt><dd>Donanım ve bakım masrafı yok, kullandığın kadar ödersin.</dd>
 <dt>Güvenlik</dt><dd>Virüs taraması ve kimlik doğrulama sağlayıcıdan gelir.</dd>
 <dt>Uyum</dt><dd>Değişen teknolojiye kolay ayak uydurur.</dd>
 <dt>Pil ömrü</dt><dd><mark>Ağır işi bulut yaptığı için</mark> telefonun pili daha az harcanır.</dd>
 </dl>
+<p>Not ayrıca şunları sayar: <b>dinamik sağlama, ölçeklenebilirlik, farklı servis sağlayıcılarla kolay bütünleşme</b>. Veri cihazda değil <b>bulutta</b> tutulur.</p>
 <h4>Dezavantajlar (3)</h4>
 <dl>
 <dt>Veri güvenliği</dt><dd>Kullanıcı yanlışlıkla hassas bilgi verebilir.</dd>
 <dt>Performans</dt><dd>Sunucu uzakta olduğu için uygulama yavaşlayabilir.</dd>
 <dt>Bağlantı</dt><dd>İnternet yoksa uygulama da yok.</dd>
 </dl>
-<p class="sinav">Üç dezavantajı ezberle: <b>veri güvenliği, performans, bağlantı</b>. Kalan her şey avantajdır. 2023'ün ilk sorusu buydu.</p>` },
+<p class="sinav">Üç dezavantajı ezberle: <b>veri güvenliği, performans, bağlantı</b>. Kalan her şey avantajdır. 2023 finalinde avantaj olmayan, 2024 finalinde dezavantaj olan soruldu, ikisinde de cevap <b>bağlantıydı</b>. 2024'te "verilerin cihazda tutulması" da mobil bulutun özelliği olmayan şıktı.</p>` },
 { id: "6.3c", ad: "Mobil bulutta dikkat edilecek 4 nokta", html: `
 <dl>
 <dt>Yönetim</dt><dd>BT ekibinin her kaynağı olmayabilir, sağlayıcı yardımcı olur.</dd>

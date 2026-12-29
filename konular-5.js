@@ -67,7 +67,7 @@ window.KONULAR.push({
 <li>Bu cevabı hizmet sağlayıcıya verirsin ve girersin.</li>
 </ol>
 <p><b>Kimlik ittifakı:</b> Kuruluş ile sağlayıcının dijital kimlikleri paylaşması, böylece tek oturumla iki tarafa da girilmesi.</p>
-<p class="sinav">Soruda "XML" ve "takas" varsa SAML. "Parolayı açığa çıkarmadan paylaşma" varsa OAuth. "Yetkiye göre erişim" varsa XACML.</p>` },
+<p class="sinav">Soruda "XML" ve "takas" varsa SAML. "Parolayı açığa çıkarmadan paylaşma" varsa OAuth. "Yetkiye göre erişim" varsa XACML. 2024 finalinde sıra soruldu: <b>önce kimlik doğrulama, sonra yetkilendirme</b>. Kim olduğun bilinmeden iznin belirlenemez.</p>` },
 { id: "5.1.5", ad: "Yazılım izolasyonu", html: `
 <p>Bulutta aynı bilgisayarı birçok müşteri paylaşır. Buna <b>çok kiracılılık</b> (multi-tenancy) denir. İzolasyon, kiracıların birbirini görmemesidir.</p>
 <p class="ornek">Aynı apartmanda oturuyorsunuz ama kimse kimsenin dairesine giremiyor.</p>
@@ -84,7 +84,8 @@ window.KONULAR.push({
 <dt>Verinin kullanılması</dt><dd>Asgari kurallar: erişim kontrolü, kullanıcı doğrulaması, erişim kaydı (log), fiziksel güvenlik.</dd>
 <dt>Verinin aktarımı</dt><dd>Yolda giderken kriptolu (şifreli) iletişim kullan.</dd>
 </dl>
-<p class="sinav">"Veri temizleme" iki yerde geçer. Burada bir <b>korunma işlemi</b>dir. 5.2'de ise eksik silinen verinin geri getirilmesine dayanan bir <b>saldırı</b>dır. 2022 ve 2023 finallerinde saldırı olarak soruldu. 2023'te ayrıca değer yoğunluğu, veri izolasyonu ve veri temizlemenin <b>üçünde de</b> sorun çıkabileceği soruldu.</p>` },
+<p class="sinav">"Veri temizleme" iki yerde geçer. Burada bir <b>korunma işlemi</b>dir. 5.2'de ise eksik silinen verinin geri getirilmesine dayanan bir <b>saldırı</b>dır. 2022 ve 2023 finallerinde saldırı olarak soruldu. 2023'te ayrıca değer yoğunluğu, veri izolasyonu ve veri temizlemenin <b>üçünde de</b> sorun çıkabileceği soruldu.</p>
+<p class="sinav">2024 finalinin 7. sorusu: "Çok kiracılı bir ortamda veri izolasyonu hangi yöntemle sağlanır?" Cevap <b>şifreleme ve erişim denetimi</b>. Kâğıdın fotoğrafında yalnızca bu şık görünüyor, diğerleri kesik. Bu yüzden soru çözme bölümünde yok.</p>` },
 { id: "5.1.7", ad: "Kullanılabilirlik", html: `
 <p>Tanım: <mark>Bir kuruluşun kaynaklarına ne ölçüde erişebildiği ve onları kullanabildiği.</mark> Kısacası: "İhtiyacım olduğunda sistem açık mı?"</p>
 <dl>
@@ -133,7 +134,7 @@ window.KONULAR.push({
 <dt>Hizmet aksatma (DoS / DDoS)</dt><dd>Sunucuya kapasitesinin çok üstünde istek yollayıp onu cevap veremez hale getirmek. İstekleri çoğunlukla virüs bulaşmış <b>zombi bilgisayarlar</b> gönderir.</dd>
 <dt>HTTP-DoS</dt><dd>İlkel tür. Özel paket yok, sadece çok sayıda istek.</dd>
 <dt>XML-DoS</dt><dd>İç içe çoğalan ya da bozuk XML gönderilir. Sunucunun özellikle <b>CPU'su</b> tükenir.</dd>
-<dt>Botnet</dt><dd>Uzaktan yönetilen zombi bilgisayarlar ordusu.</dd>
+<dt>Botnet</dt><dd>Uzaktan yönetilen zombi bilgisayarlar ordusu. Kaynaklara yetkisiz erişir, <mark>bulut sisteminin anormal çalışmasını sağlar</mark>, hassas bilgileri çalar.</dd>
 </dl>
 <p class="ornek">Bir pizzacıyı aynı anda bin kişi arayıp sahte sipariş verirse gerçek müşteri hattı düşüremez. DoS budur.</p>
 <div data-sema="dos"></div>
@@ -175,7 +176,8 @@ window.KONULAR.push({
 <dt>Dinamik kimlik bilgileri</dt><dd>Kullanıcı yer değiştirdikçe değişen kimlik bilgisi. Mobil bulut için.</dd>
 <dt>Tek kullanımlık şifre ve belirteç</dt><dd>Telefona gelen PIN olmadan hesap açılmaz.</dd>
 <dt>Federe kimlik yönetimi</dt><dd>Kimlik avına karşı, iş birliği yapılan açık sistemlerde etkili çözüm.</dd>
-</dl>` },
+</dl>
+<p class="sinav">2024 finalinde kimlik avına karşı en etkili önlem soruldu. Şıklarda federe kimlik yoktu, cevap <b>iki faktörlü kimlik doğrulama</b>.</p>` },
 { id: "5.2.2b", ad: "Savunma: DoS saldırısını fark etmek ve durdurmak", html: `
 <h4>Fark etmek için 3 yöntem</h4>
 <dl>
@@ -214,8 +216,8 @@ window.KONULAR.push({
 <dt>Steganografiye karşı</dt><dd>Steganografi ile <b>filigranı</b> birlikte kullanmak. Görüntü RSA ile şifrelenir.</dd>
 </dl>
 <p class="sinav">Agobot, Mstream ve Trinoo saldırganın aracı. Snort, Mirage, OpenFlow ve OpenStack savunmanın aracı.</p>` },
-{ id: "klasik", ad: "Her iki finalde çıkan klasik soru ve örnek cevap", html: `
-<p>2022 ve 2023 finallerinin 26. sorusu <b>aynıydı</b>. 2022'de 35, 2023'te 30 puandı: "Bulut sistemlerine yönelik saldırı ve savunma yöntemlerinin tamamı hakkında bilgi veriniz." İki yılda da ödev yapanlar bu soruyu cevaplamak yerine ödevinin adını yazdı.</p>
+{ id: "klasik", ad: "2022 ve 2023 finalinde çıkan klasik soru ve örnek cevap", html: `
+<p>2022 ve 2023 finallerinin 26. sorusu <b>aynıydı</b>. 2022'de 35, 2023'te 30 puandı: "Bulut sistemlerine yönelik saldırı ve savunma yöntemlerinin tamamı hakkında bilgi veriniz." İki yılda da ödev yapanlar bu soruyu cevaplamak yerine ödevinin adını yazdı. 2024 finalinde klasik soru yoktu: 80 puanlık 20 test sorusu ve 20 puanlık proje ödevi vardı.</p>
 <p class="sinav">Soru iki şey istiyor: saldırılar <b>ve</b> savunmalar. İkisini ayrı başlıklarda yaz. 2022 kâğıdının fotoğrafındaki cevapta özellik tabanlı şifreleme ve dalga tabanlı sinyal analizi saldırıların arasına yazılmış, oysa ikisi de savunma tarafındadır.</p>
 <h4>Örnek cevap: saldırılar</h4>
 <p>Bulut; kaynakları paylaştırdığı, çok kiracılı olduğu ve internetten erişildiği için saldırıya açıktır. Saldırılar dört grupta toplanabilir.</p>
