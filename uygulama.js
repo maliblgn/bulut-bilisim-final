@@ -87,6 +87,19 @@
   const yanlisDugmeleri = () => ana.querySelectorAll("[data-yanlis]").forEach(b =>
     b.addEventListener("click", () => yanlislariSil(SETLER.find(s => s.id === b.dataset.yanlis))));
 
+  const sifirlaDugmesi = set => `<button class="metin-dugme" type="button" data-sifirla="${set.id}">${set.kisa} cevaplarını sıfırla</button>`;
+  ana.addEventListener("click", e => {
+    const b = e.target.closest("[data-sifirla]");
+    if (!b) return;
+    if (!b.dataset.emin) { b.dataset.emin = "1"; b.textContent = "Emin misin? Sıfırlamak için tekrar bas"; return; }
+    const id = b.dataset.sifirla, evde = !!b.closest(".sutun");
+    Object.keys(cevaplar).forEach(k => { if (k.startsWith(id + ":")) delete cevaplar[k]; });
+    kaydet();
+    if (!evde && location.hash !== `#/coz/${id}/1`) { location.hash = `#/coz/${id}/1`; return; }
+    if (evde) anaSayfa(); else cozSayfasi(id, 1);
+    ana.focus({ preventScroll: true });
+  });
+
   function menu(etkin) {
     const m = [
       ...["5", "6", "7"].map(n => [`#/konu/${n}`, `${n}. bölüm`, "konu" + n]),
@@ -143,7 +156,7 @@
   }
   function sutun(set) {
     const o = ozet(set);
-    return `<div class="sutun${set.id === formSet ? " etkin" : ""}" data-sutun="${set.id}"><h3>${set.ad}</h3><p class="sayac">${o.d + o.x} / ${set.sorular.length} çözüldü</p><ol>${set.sorular.map((_, i) => satir(set, i)).join("")}</ol>${o.x ? `<button class="metin-dugme" type="button" data-yanlis="${set.id}">${o.x} yanlışı tekrar çöz</button>` : ""}</div>`;
+    return `<div class="sutun${set.id === formSet ? " etkin" : ""}" data-sutun="${set.id}"><h3>${set.ad}</h3><p class="sayac">${o.d + o.x} / ${set.sorular.length} çözüldü</p><ol>${set.sorular.map((_, i) => satir(set, i)).join("")}</ol>${o.x ? `<button class="metin-dugme" type="button" data-yanlis="${set.id}">${o.x} yanlışı tekrar çöz</button>` : ""}${o.d + o.x ? sifirlaDugmesi(set) : ""}</div>`;
   }
 
   function sonucSayfasi(setId) {
@@ -159,7 +172,7 @@
     ana.innerHTML = `
       <section class="bant bitis"><div class="ic">
         <div><h1>${adet} soruda ${o.d}&nbsp;doğru${o.x ? `, ${o.x}&nbsp;yanlış` : ""}</h1><p>${set.ad}. ${yorum}</p>
-          <div class="git">${bos ? `<a class="dugme" href="#/coz/${set.id}/${ilkBos + 1}">Boş soruya git</a>` : ""}${o.x ? `<button type="button" class="dugme${bos ? " ikincil" : ""}" data-yanlis="${set.id}">${o.x} yanlışı tekrar çöz</button>` : ""}${sonraki ? `<a class="dugme${bos || o.x ? " ikincil" : ""}" href="#/coz/${sonraki.id}/1">${sonraki.gec}</a>` : `<a class="dugme${bos || o.x ? " ikincil" : ""}" href="#/">Forma dön</a>`}</div></div>
+          <div class="git">${bos ? `<a class="dugme" href="#/coz/${set.id}/${ilkBos + 1}">Boş soruya git</a>` : ""}${o.x ? `<button type="button" class="dugme${bos ? " ikincil" : ""}" data-yanlis="${set.id}">${o.x} yanlışı tekrar çöz</button>` : ""}${sonraki ? `<a class="dugme${bos || o.x ? " ikincil" : ""}" href="#/coz/${sonraki.id}/1">${sonraki.gec}</a>` : `<a class="dugme${bos || o.x ? " ikincil" : ""}" href="#/">Forma dön</a>`}</div>${o.d + o.x ? `<p class="sifirla">${sifirlaDugmesi(set)}</p>` : ""}</div>
         <ol class="sonuc-form">${set.sorular.map((_, i) => satir(set, i, { canli: true })).join("")}</ol>
       </div></section>
       ${eksik.size ? `<section class="ic eksik"><h2>Tekrar bakman gereken konular</h2><ul>${[...eksik].sort((a, b) => b[1] - a[1]).map(([id, y]) => { const k = konuBul(id); return `<li><a href="#/konu/${k.bolum.no}/${id}"><b>${k.parca.ad}</b><span>${y} yanlış</span></a></li>`; }).join("")}</ul></section>` : ""}`;
@@ -243,6 +256,7 @@
           <div class="sonuc" role="status"></div>
           <div class="gezin"></div>
           <p class="ipucu">Klavyeyle: A ile E arasındaki harflerle cevapla, ok tuşlarıyla sorular arasında geç.</p>
+          <div class="sifirla"></div>
         </section>
         <details class="konu-yani" ${genis ? "open" : ""}><summary>Bu sorunun konusunu oku</summary><div class="anlatim"><h2>${k.parca.ad}</h2>${k.parca.html}<p><a href="#/konu/${k.bolum.no}/${k.parca.id}">Bölümün tamamında aç</a></p></div></details>
       </div></div>`;
@@ -280,6 +294,8 @@
     const son = i + 1 === set.sorular.length;
     const g = $(".gezin");
     g.innerHTML = `${i ? `<a class="dugme ikincil" href="#/coz/${set.id}/${i}">${ikon("sol")}Önceki</a>` : ""}<span class="yer" aria-hidden="true">${i + 1} / ${set.sorular.length}</span><a class="dugme ileri${s ? "" : " ikincil"}" href="${son ? `#/sonuc/${set.id}` : `#/coz/${set.id}/${i + 2}`}">${son ? "Sonucu gör" : "Sonraki"}${ikon("sag")}</a>`;
+    const kutu = $(".sifirla"), dolu = set.sorular.some((_, n) => durum(set, n));
+    kutu.innerHTML = dolu ? sifirlaDugmesi(set) : "";
     const t = $(".tekrar", r);
     if (t) t.addEventListener("click", () => { delete cevaplar[anahtar(set, i)]; kaydet(); cozGuncelle(); $(".secenek").focus(); });
   }
